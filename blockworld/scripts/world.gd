@@ -32,6 +32,7 @@ var _autosave := 0.0
 ## Set by `-- --screenshot=DIR`: capture a few views of a new world, then quit.
 var _screenshot_dir := ""
 var _capturing := false
+var showcase_origin := Vector3.ZERO
 
 
 func _ready() -> void:
@@ -286,8 +287,8 @@ func _build_environment() -> void:
 	# A fixed ambient colour keeps the look the same in every renderer; sky
 	# ambient washed the colours out.
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.62, 0.7, 0.85)
-	env.ambient_light_energy = 0.45
+	env.ambient_light_color = Color(0.6, 0.63, 0.68)
+	env.ambient_light_energy = 0.3
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.68, 0.8, 0.95)
@@ -299,7 +300,7 @@ func _build_environment() -> void:
 
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55.0, -35.0, 0.0)
-	sun.light_energy = 0.9
+	sun.light_energy = 0.8
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 90.0
 	add_child(sun)
@@ -330,21 +331,31 @@ func _find_spawn() -> Vector3:
 	return Vector3(8.5, 60.0, 8.5)
 
 
-## A few blocks in front of the spawn point that show the size range and the
-## materials: a row of cubes from 1 cm to 3.16 m, and toys dropped from above.
+## A display platform in front of the spawn point, made of anchored 3 m × 3 m
+## slabs, with a row of cubes from 1 cm to 3.16 m and toys of every material
+## dropped from above.
 func _spawn_showcase() -> void:
 	var forward := -player.global_transform.basis.z
 	var right := player.global_transform.basis.x
-	var origin := player.global_position + forward * 6.0
-	var x := 0.0
+	var center := player.global_position + forward * 8.0
+	var top := 0
+	for i in range(-6, 7):
+		for j in range(-6, 7):
+			var q := center + right * i + forward * j
+			top = maxi(top, terrain.surface_height(floori(q.x), floori(q.z)))
+	var stage := Vector3(center.x, top + 0.2, center.z)
+	var basis := Basis.looking_at(forward, Vector3.UP)
+	for i in 4:
+		for j in 4:
+			var p := stage + right * (i * 3.0 - 4.5) + forward * (j * 3.0 - 4.5) - Vector3.UP * 0.1
+			spawn_block("box", "stone", Vector3(3.0, 0.2, 3.0), Transform3D(basis, p), true, Vector3.ZERO, Color(0.45, 0.45, 0.48, 1), true)
+	showcase_origin = stage
+	var x := -5.0
 	for edge in [0.01, 0.03, 0.1, 0.3, 1.0, 3.16]:
 		var s: float = edge
-		var p := origin + right * (x + s * 0.5)
-		x += s + 0.5
-		var ground := 0
-		for corner in [Vector2(-0.5, -0.5), Vector2(0.5, -0.5), Vector2(-0.5, 0.5), Vector2(0.5, 0.5)]:
-			ground = maxi(ground, terrain.surface_height(floori(p.x + corner.x * s), floori(p.z + corner.y * s)))
-		spawn_block("box", "stone", Vector3(s, s, s), Transform3D(Basis(), Vector3(p.x, ground + s * 0.5, p.z)), true, Vector3.ZERO, Color(0, 0, 0, 0), true)
+		var p := stage + right * (x + s * 0.5) - forward * 3.0 + Vector3.UP * (s * 0.5)
+		x += s + 0.4
+		spawn_block("box", "stone", Vector3(s, s, s), Transform3D(basis, p), true, Vector3.ZERO, Color(0, 0, 0, 0), true)
 	var toys := [
 		["sphere", "rubber", Vector3(0.5, 0.5, 0.5)],
 		["box", "wood", Vector3(2.0, 0.1, 0.3)],
@@ -357,8 +368,8 @@ func _spawn_showcase() -> void:
 	]
 	for i in toys.size():
 		var t: Array = toys[i]
-		var p := origin - right * (2.0 + i * 1.2) + Vector3.UP * 4.0
-		spawn_block(t[0], t[1], t[2], Transform3D(Basis(), p), false, Vector3.ZERO, Color(0, 0, 0, 0), true)
+		var p := stage + right * (-4.9 + i * 1.4) + forward * 3.0 + Vector3.UP * 3.0
+		spawn_block(t[0], t[1], t[2], Transform3D(basis, p), false, Vector3.ZERO, Color(0, 0, 0, 0), true)
 
 
 # ---------- screenshots ----------
@@ -368,25 +379,21 @@ func _capture_screenshots() -> void:
 	hud.toggle_help()
 	player.flying = true
 	player.set_size(Vector3(0.05, 0.05, 0.05), false)
-	var start := player.global_position
 	var forward := -player.global_transform.basis.z
 	var right := player.global_transform.basis.x
-	var origin := start + forward * 6.0
-	var ground := float(terrain.surface_height(floori(origin.x), floori(origin.z)))
-	var base := Vector3(origin.x, ground, origin.z)
+	var stage := showcase_origin
+	var tiny := stage + right * -4.99 - forward * 3.0
 	await get_tree().create_timer(5.0).timeout
-	# Cubes from 1 cm to 3.16 m in a row.
-	await _shot("1_size_row", base + right * 3.0 - forward * 6.5 + Vector3.UP * 2.5, base + right * 3.5 + Vector3.UP * 0.5)
-	# Close-up of the 1 cm, 3 cm and 10 cm cubes.
-	await _shot("2_small_blocks", base + right * 0.12 - forward * 0.45 + Vector3.UP * 0.18, base + right * 0.15)
-	# Toys of different shapes and materials after falling.
-	await _shot("3_materials", base - right * 6.0 - forward * 6.0 + Vector3.UP * 3.0, base - right * 6.0 + Vector3.UP * 0.3)
-	# The landscape from above.
-	await _shot("4_landscape", start + Vector3.UP * 35.0 - forward * 30.0, start + forward * 60.0)
+	await _shot("1_showcase", stage - forward * 10.0 + Vector3.UP * 5.0, stage)
+	await _shot("2_small_blocks", tiny - forward * 0.4 + Vector3.UP * 0.1 + right * 0.15, tiny + right * 0.15)
+	await _shot("3_materials", stage - forward * 0.5 + Vector3.UP * 1.6, stage + forward * 3.0 + Vector3.UP * 0.2)
+	await _shot("4_landscape", stage + Vector3.UP * 35.0 - forward * 40.0, stage + forward * 50.0)
 	get_tree().quit()
 
 
 func _shot(file_name: String, eye: Vector3, look_at_point: Vector3) -> void:
+	# Never put the camera inside a hill.
+	eye.y = maxf(eye.y, terrain.surface_height(floori(eye.x), floori(eye.z)) + 0.3)
 	var dir := (look_at_point - eye).normalized()
 	player.global_position = eye - Vector3(0.0, 0.7, 0.0)
 	player.velocity = Vector3.ZERO
