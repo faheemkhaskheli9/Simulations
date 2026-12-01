@@ -29,3 +29,19 @@ jobs:
       - name: Install Playwright (dev only; the app itself has no dependencies)
         run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
       - run: npm run test:e2e
+
+  godot:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.4.1 (headless)
+        run: |
+          curl -sSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          mv Godot_v4.4.1-stable_linux.x86_64 godot
+      - name: Import Blockworld
+        run: ./godot --headless --path blockworld --import 2>&1 | tee import.log; ! grep -E "SCRIPT ERROR|Parse Error" import.log
+      - name: Size-rule tests
+        run: ./godot --headless --path blockworld --script res://tests/test_rules.gd
+      - name: Smoke run
+        run: ./godot --headless --path blockworld --quit-after 600 2>&1 | tee run.log; ! grep -E "SCRIPT ERROR|Parse Error" run.log

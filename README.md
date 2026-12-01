@@ -26,6 +26,12 @@ npm start          # serves http://localhost:8080  (or: node server.js 3000)
 npm test           # runs the physics, contract, save/load and lesson tests (Node ≥ 18)
 ```
 
+## Blockworld (Godot)
+
+[`blockworld/`](blockworld/README.md) is an open-world block sandbox made with Godot 4.4+:
+blocks from 1 cm to 10 m² faces, five shapes and nine materials, each with its own physics
+(buoyancy, drag, bounce, friction, fracture). Open `blockworld/project.godot` in Godot and run.
+
 ## Experimental OMNIVERSE Game Lab
 
 Choose **Game Lab** in the top bar or open `#game/prime`, `#game/drift`, or
