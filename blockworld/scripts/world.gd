@@ -388,7 +388,7 @@ func _shot(file_name: String, eye: Vector3, look_at_point: Vector3) -> void:
 	await get_tree().create_timer(1.5).timeout
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
-	image.save_png(_screenshot_dir.path_join(file_name + ".png"))
+	image.save_jpg(_screenshot_dir.path_join(file_name + ".jpg"), 0.85)
 	print("saved screenshot ", file_name)
 
 
