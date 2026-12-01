@@ -225,7 +225,10 @@ func _compute_placement() -> void:
 		_ghost_shape = shape
 	_ghost.global_transform = Transform3D(basis * Basis.from_scale(size * 1.002), c)
 	_ghost.material_override = _ghost_ok if ok else _ghost_bad
-	_ghost.visible = active and not world.hud.is_open()
+	# Hide the preview when the camera is inside it, or it would tint the whole view.
+	var local := basis.inverse() * (camera.global_position - c)
+	var inside := absf(local.x) < size.x * 0.5 + 0.05 and absf(local.y) < size.y * 0.5 + 0.05 and absf(local.z) < size.z * 0.5 + 0.05
+	_ghost.visible = active and not inside and not world.hud.is_open()
 
 
 func _ghost_material(color: Color) -> StandardMaterial3D:

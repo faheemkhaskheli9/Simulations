@@ -283,12 +283,15 @@ func _build_environment() -> void:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.8
+	# A fixed ambient colour keeps the look the same in every renderer; sky
+	# ambient washed the colours out.
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.62, 0.7, 0.85)
+	env.ambient_light_energy = 0.45
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.68, 0.8, 0.95)
-	env.fog_density = 0.006
+	env.fog_density = 0.004
 	env.fog_sky_affect = 0.25
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
@@ -296,7 +299,7 @@ func _build_environment() -> void:
 
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55.0, -35.0, 0.0)
-	sun.light_energy = 1.1
+	sun.light_energy = 0.9
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 90.0
 	add_child(sun)
@@ -364,19 +367,22 @@ func _capture_screenshots() -> void:
 	DirAccess.make_dir_recursive_absolute(_screenshot_dir)
 	hud.toggle_help()
 	player.flying = true
+	player.set_size(Vector3(0.05, 0.05, 0.05), false)
 	var start := player.global_position
 	var forward := -player.global_transform.basis.z
 	var right := player.global_transform.basis.x
 	var origin := start + forward * 6.0
 	var ground := float(terrain.surface_height(floori(origin.x), floori(origin.z)))
+	var base := Vector3(origin.x, ground, origin.z)
 	await get_tree().create_timer(5.0).timeout
-	# The showcase: cubes from 1 cm to 3.16 m on the right, falling toys on the left.
-	await _shot("1_showcase", start - forward * 5.0 + Vector3.UP * 2.5 - right * 1.5, origin - right * 1.0)
+	# Cubes from 1 cm to 3.16 m in a row.
+	await _shot("1_size_row", base + right * 3.0 - forward * 6.5 + Vector3.UP * 2.5, base + right * 3.5 + Vector3.UP * 0.5)
 	# Close-up of the 1 cm, 3 cm and 10 cm cubes.
-	var tiny := Vector3(origin.x, ground, origin.z) + right * 0.12
-	await _shot("2_small_blocks", tiny + forward * -0.55 + Vector3.UP * 0.25 - right * 0.1, tiny)
+	await _shot("2_small_blocks", base + right * 0.12 - forward * 0.45 + Vector3.UP * 0.18, base + right * 0.15)
+	# Toys of different shapes and materials after falling.
+	await _shot("3_materials", base - right * 6.0 - forward * 6.0 + Vector3.UP * 3.0, base - right * 6.0 + Vector3.UP * 0.3)
 	# The landscape from above.
-	await _shot("3_landscape", start + Vector3.UP * 35.0 - forward * 30.0, start + forward * 60.0)
+	await _shot("4_landscape", start + Vector3.UP * 35.0 - forward * 30.0, start + forward * 60.0)
 	get_tree().quit()
 
 
