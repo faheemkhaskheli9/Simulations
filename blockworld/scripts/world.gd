@@ -29,9 +29,16 @@ var blocks_root: Node3D
 var water: MeshInstance3D
 var fresh_world := true
 var _autosave := 0.0
+## Set by `-- --screenshot=DIR`: capture a few views of a new world, then quit.
+var _screenshot_dir := ""
+var _capturing := false
 
 
 func _ready() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--screenshot="):
+			_screenshot_dir = arg.trim_prefix("--screenshot=")
+			next_seed = 4242
 	var save := {}
 	if next_seed != 0:
 		seed_value = next_seed
@@ -75,6 +82,9 @@ func _process(delta: float) -> void:
 			fresh_world = false
 			player.global_position.y = terrain.surface_height(floori(pos.x), floori(pos.z)) + 1.0
 			_spawn_showcase()
+		if _screenshot_dir != "" and not _capturing:
+			_capturing = true
+			_capture_screenshots()
 	elif not ground_ready and player.active:
 		player.active = false
 	water.global_position = Vector3(snappedf(pos.x, 32.0), V.SEA - 0.08, snappedf(pos.z, 32.0))
@@ -346,6 +356,40 @@ func _spawn_showcase() -> void:
 		var t: Array = toys[i]
 		var p := origin - right * (2.0 + i * 1.2) + Vector3.UP * 4.0
 		spawn_block(t[0], t[1], t[2], Transform3D(Basis(), p), false, Vector3.ZERO, Color(0, 0, 0, 0), true)
+
+
+# ---------- screenshots ----------
+
+func _capture_screenshots() -> void:
+	DirAccess.make_dir_recursive_absolute(_screenshot_dir)
+	hud.toggle_help()
+	player.flying = true
+	var start := player.global_position
+	var forward := -player.global_transform.basis.z
+	var right := player.global_transform.basis.x
+	var origin := start + forward * 6.0
+	var ground := float(terrain.surface_height(floori(origin.x), floori(origin.z)))
+	await get_tree().create_timer(5.0).timeout
+	# The showcase: cubes from 1 cm to 3.16 m on the right, falling toys on the left.
+	await _shot("1_showcase", start - forward * 5.0 + Vector3.UP * 2.5 - right * 1.5, origin - right * 1.0)
+	# Close-up of the 1 cm, 3 cm and 10 cm cubes.
+	var tiny := Vector3(origin.x, ground, origin.z) + right * 0.12
+	await _shot("2_small_blocks", tiny + forward * -0.55 + Vector3.UP * 0.25 - right * 0.1, tiny)
+	# The landscape from above.
+	await _shot("3_landscape", start + Vector3.UP * 35.0 - forward * 30.0, start + forward * 60.0)
+	get_tree().quit()
+
+
+func _shot(file_name: String, eye: Vector3, look_at_point: Vector3) -> void:
+	var dir := (look_at_point - eye).normalized()
+	player.global_position = eye - Vector3(0.0, 0.7, 0.0)
+	player.velocity = Vector3.ZERO
+	player.set_look(atan2(-dir.x, -dir.z), asin(clampf(dir.y, -1.0, 1.0)))
+	await get_tree().create_timer(1.5).timeout
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	image.save_png(_screenshot_dir.path_join(file_name + ".png"))
+	print("saved screenshot ", file_name)
 
 
 # ---------- saving ----------

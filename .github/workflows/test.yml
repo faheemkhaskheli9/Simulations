@@ -45,3 +45,14 @@ jobs:
         run: ./godot --headless --path blockworld --script res://tests/test_rules.gd
       - name: Smoke run
         run: ./godot --headless --path blockworld --quit-after 600 2>&1 | tee run.log; ! grep -E "SCRIPT ERROR|Parse Error" run.log
+      - name: Screenshots
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri > /dev/null
+          timeout 300 xvfb-run -a -s "-screen 0 1280x720x24" ./godot --path blockworld --rendering-method gl_compatibility --resolution 1280x720 -- --screenshot=$PWD/screenshots 2>&1 | tee shots.log
+          ! grep -E "SCRIPT ERROR|Parse Error" shots.log
+          ls screenshots/*.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blockworld-screenshots
+          path: screenshots/
