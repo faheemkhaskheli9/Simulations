@@ -29,17 +29,19 @@ static func clamp_size(s: Vector3) -> Vector3:
 	if largest > MAX_FACE_AREA:
 		v *= sqrt(MAX_FACE_AREA / largest)
 	for i in 3:
-		v[i] = clampf(floorf(v[i] * 10000.0 + 0.000001) / 10000.0, MIN_EDGE, MAX_EDGE)
+		v[i] = clampf(floorf(v[i] * 10000.0 + 0.001) / 10000.0, MIN_EDGE, MAX_EDGE)
 	return v
 
 
-## True when [w, h, d] satisfies every size rule.
+## True when [w, h, d] satisfies every size rule. Vector3 is single precision
+## (0.01 is stored as 0.0099999998), so limits allow a relative error of 1e-5.
 static func is_valid_size(s: Vector3) -> bool:
+	const TOL := 1e-5
 	for i in 3:
-		if not is_finite(s[i]) or s[i] < MIN_EDGE - 1e-9 or s[i] > MAX_EDGE + 1e-9:
+		if not is_finite(s[i]) or s[i] < MIN_EDGE * (1.0 - TOL) or s[i] > MAX_EDGE * (1.0 + TOL):
 			return false
 	for area in [s.x * s.y, s.y * s.z, s.x * s.z]:
-		if area < MIN_FACE_AREA - 1e-12 or area > MAX_FACE_AREA + 1e-6:
+		if area < MIN_FACE_AREA * (1.0 - TOL) or area > MAX_FACE_AREA * (1.0 + TOL):
 			return false
 	return true
 
