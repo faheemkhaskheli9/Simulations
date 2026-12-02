@@ -11,6 +11,8 @@ npm start      # http://localhost:8080
 npm test       # Node ≥ 18, no install needed
 ```
 
+For the desktop experiments, see the [Godot run and test commands](README.md#godot-desktop-alternative).
+
 ## Workflow
 
 1. Create a branch from the default branch: `feature/<short-name>` or `fix/<short-name>`.
