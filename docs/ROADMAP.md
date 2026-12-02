@@ -13,6 +13,9 @@ Execution order and acceptance criteria: [Future execution plan](#future-executi
 
 ## Milestones
 
+The [Godot desktop project](../README.md#godot-desktop-alternative) covers the
+Earth & Moon and binary-star experiments from Gravity & Orbits.
+
 ### M1 MVP (done)
 - [x] App shell, camera, six universal tools, parameter panel, inspector, stats, chart
 - [x] Gravity & Orbits, Stellar Life Cycles, Atoms & Molecules, Weather & Atmosphere, Ecosystem & Evolution, Epidemic Spread

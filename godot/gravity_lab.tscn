@@ -1,0 +1,218 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://gravity_lab.gd" id="1_lab"]
+[ext_resource type="Script" path="res://orbit_view.gd" id="2_orbit"]
+
+[sub_resource type="Theme" id="Theme_lab"]
+default_font_size = 16
+
+[sub_resource type="StyleBoxFlat" id="Style_stage"]
+bg_color = Color(0.041, 0.069, 0.109, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.15, 0.22, 0.31, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_controls"]
+content_margin_left = 19.0
+content_margin_top = 19.0
+content_margin_right = 19.0
+content_margin_bottom = 19.0
+bg_color = Color(0.079, 0.116, 0.172, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="SystemFont" id="Font_heading"]
+font_names = PackedStringArray("Segoe UI", "Noto Sans", "Arial")
+font_weight = 650
+
+[node name="GravityLab" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_lab")
+script = ExtResource("1_lab")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.048, 0.073, 0.111, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Layout" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" type="VBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="AppName" type="Label" parent="Margin/Layout/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.72, 0.88, 1)
+theme_override_font_sizes/font_size = 15
+text = "Simulations / Godot"
+
+[node name="Title" type="Label" parent="Margin/Layout/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
+theme_override_fonts/font = SubResource("Font_heading")
+theme_override_font_sizes/font_size = 38
+text = "Gravity & Orbits"
+
+[node name="Workspace" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Stage" type="PanelContainer" parent="Margin/Layout/Workspace"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Style_stage")
+
+[node name="OrbitView" type="Control" parent="Margin/Layout/Workspace/Stage"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_orbit")
+
+[node name="Controls" type="PanelContainer" parent="Margin/Layout/Workspace"]
+custom_minimum_size = Vector2(246, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_controls")
+
+[node name="Settings" type="VBoxContainer" parent="Margin/Layout/Workspace/Controls"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Scenario" type="VBoxContainer" parent="Margin/Layout/Workspace/Controls/Settings"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="Margin/Layout/Workspace/Controls/Settings/Scenario"]
+layout_mode = 2
+text = "Scenario"
+
+[node name="ScenarioPicker" type="OptionButton" parent="Margin/Layout/Workspace/Controls/Settings/Scenario"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+tooltip_text = "Choose the initial arrangement and velocities of the bodies."
+
+[node name="Gravity" type="VBoxContainer" parent="Margin/Layout/Workspace/Controls/Settings"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Readout" type="HBoxContainer" parent="Margin/Layout/Workspace/Controls/Settings/Gravity"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/Layout/Workspace/Controls/Settings/Gravity/Readout"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Gravity strength"
+
+[node name="GravityValue" type="Label" parent="Margin/Layout/Workspace/Controls/Settings/Gravity/Readout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.81, 1, 1)
+text = "1.00×"
+
+[node name="GravitySlider" type="HSlider" parent="Margin/Layout/Workspace/Controls/Settings/Gravity"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+tooltip_text = "Scale Newtonian gravity. At 0×, the bodies coast."
+max_value = 5.0
+step = 0.01
+value = 1.0
+
+[node name="Playback" type="VBoxContainer" parent="Margin/Layout/Workspace/Controls/Settings"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="Margin/Layout/Workspace/Controls/Settings/Playback"]
+layout_mode = 2
+text = "Playback speed"
+
+[node name="SpeedPicker" type="OptionButton" parent="Margin/Layout/Workspace/Controls/Settings/Playback"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+tooltip_text = "Scale how quickly simulated time advances."
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/Layout/Workspace/Controls/Settings"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PlayButton" type="Button" parent="Margin/Layout/Workspace/Controls/Settings/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Pause"
+
+[node name="StepButton" type="Button" parent="Margin/Layout/Workspace/Controls/Settings/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Advance one integration step while paused."
+disabled = true
+text = "Step"
+
+[node name="ResetButton" type="Button" parent="Margin/Layout/Workspace/Controls/Settings/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Restart this scenario with the current settings."
+text = "Reset"
+
+[node name="Divider" type="HSeparator" parent="Margin/Layout/Workspace/Controls/Settings"]
+layout_mode = 2
+
+[node name="Elapsed" type="VBoxContainer" parent="Margin/Layout/Workspace/Controls/Settings"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="Margin/Layout/Workspace/Controls/Settings/Elapsed"]
+layout_mode = 2
+text = "Simulated time"
+
+[node name="ElapsedValue" type="Label" parent="Margin/Layout/Workspace/Controls/Settings/Elapsed"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.81, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "0.0000 yr"
+
+[node name="ModelNote" type="Label" parent="Margin/Layout/Workspace/Controls/Settings"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.68, 0.74, 0.83, 1)
+theme_override_font_sizes/font_size = 14
+text = "2D point-mass model\nBody sizes are exaggerated"
+vertical_alignment = 2

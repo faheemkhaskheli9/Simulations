@@ -13,3 +13,4 @@ New ADRs copy [template.md](template.md) and take the next number.
 | [006](006-in-house-webgl2-renderer.md) | In-house WebGL2 renderer for the 3D world | Accepted |
 | [007](007-nested-scale-frames.md) | Nested places with local frames and camera-relative rendering | Accepted |
 | [008](008-sites-wrap-existing-modules.md) | Sites wrap existing modules; native 3D is optional | Accepted |
+| [009](009-godot-desktop-simulations.md) | Optional Godot desktop simulations | Accepted |

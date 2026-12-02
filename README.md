@@ -6,7 +6,7 @@ molecules to weather, living things, stars and galaxies. You can run scenarios, 
 with forces, pump energy in or out, edit any object's properties, and change the global
 parameters of the physics while it runs.
 
-It runs in the browser with no dependencies and no build step.
+The browser app runs without dependencies or a build step.
 
 **New: the 3D world.** Press **🌍 World** to fly through every simulation in one world, from
 two colliding galaxies down to a single atom: the Solar System, the Earth's climate on a
@@ -24,6 +24,21 @@ rain feeds the savanna).
 ```bash
 npm start          # serves http://localhost:8080  (or: node server.js 3000)
 npm test           # runs the physics, contract, save/load and lesson tests (Node ≥ 18)
+```
+
+## Godot desktop alternative
+
+The desktop project includes two 2D **Gravity & Orbits** experiments, Earth & Moon
+and a binary star with a planet. Change gravity strength or playback speed, pause,
+advance one step at a time, or reset while following each body's trail.
+
+Import [godot/project.godot](godot/project.godot) in Godot 4.4 or newer and press **F5**.
+In VS Code, use **Tasks: Run Task → Run Godot Simulations**. Enter the full executable
+path if Godot is outside your `PATH`. [Godot downloads](https://godotengine.org/download/archive/)
+
+```bash
+godot --path godot
+godot --headless --path godot --script res://tests/test_gravity.gd
 ```
 
 ## Experimental OMNIVERSE Game Lab
@@ -127,6 +142,7 @@ simplifications and references.
 ```
 index.html, styles.css      app shell
 server.js                   tiny static file server
+godot/                      optional Godot desktop project for Gravity & Orbits
 src/core/                   engine pieces shared by all simulations
   simulation.js             base class and interaction contract
   random.js                 seedable RNG (reproducible scenarios)
