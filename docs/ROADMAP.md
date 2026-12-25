@@ -40,6 +40,7 @@ Earth & Moon and binary-star experiments from Gravity & Orbits.
 | Nuclear | **Nuclear Physics** | Half-life statistics with many nuclei, fission chain reactions, fusion | P2 | Partly covered by Atomic Structure (decay chains) |
 | Molecular | **Chemical Reactions** | Reaction kinetics, equilibrium, catalysts, acids and bases | P2 | |
 | Cellular | **Cell Biology** | Diffusion and osmosis, membrane transport, respiration, membrane potential | P1 | ✅ Done (mitosis and enzyme kinetics still to come) |
+| Molecular | **DNA & Genes** | Base pairing and melting, replication fork, transcription and translation, mutations, UV damage and repair | P2 | ✅ Done |
 | Cellular | **Bacterial Colonies** | Growth on nutrients, antibiotic resistance, quorum sensing | P2 | |
 | Organism | **Human Body** | Heart and circulation, neurons and action potentials, immune response | P2 | |
 | Organism | **Plant Growth** | Photosynthesis, phototropism, L-system morphology | P3 | |
@@ -93,6 +94,7 @@ Built as **Simulations World**, one 3D world containing every simulation: see th
 | Climate | 1D zonal model; ice cover is a smooth function of temperature rather than true sea-ice physics | Land/ocean split, sea-ice thermodynamics |
 | Atomic Structure | Screened hydrogen-like energies are only accurate for hydrogen and hydrogen-like ions; stability rule misses some odd-odd nuclei (e.g. Co-60) | Tabulated levels and nuclide data |
 | Cell Biology | Each particle stands for many molecules; time is accelerated; no cell division yet | Mitosis, enzyme kinetics |
+| DNA & Genes | Same ΔH for every pair (no nearest-neighbour table); one fork; enzymes slowed; no introns, splicing or folding | Nearest-neighbour energies, bidirectional origin, eukaryotic gene |
 | Mechanics | Circles only; no friction model beyond rolling damping | Rigid polygons, Coulomb friction |
 | Platform | No analytics | Privacy-friendly, opt-in usage metrics |
 | 3D world | The Cell and Atom views are render-only (their models stay 2D); 1 px lines; performance only measured on a software GPU | Wide lines, reference-laptop benchmarks |

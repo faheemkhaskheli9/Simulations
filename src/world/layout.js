@@ -94,6 +94,8 @@ export const PLACES = [
     sites: [
       { id: 'cell', sim: 'cell', scenario: 'respiration', label: 'Cell', type: 'membrane',
         center: [0, 0, 0], width: 60, view: { offset: [14, 10, 58] } },
+      { id: 'dna', sim: 'dna', scenario: 'expression', label: 'DNA (from the nucleus)', type: 'surface', surface: 'plane',
+        center: [0, 22, -14], width: 40, view: { offset: [0, 0, 34] } },
     ],
   },
   {

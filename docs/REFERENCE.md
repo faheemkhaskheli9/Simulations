@@ -15,6 +15,7 @@ For how to use the app, see the [User Guide](USER_GUIDE.md).
 - [Weather & Atmosphere](#weather) (Earth)
 - [Global Climate](#climate) (Earth)
 - [Cell Biology](#cell) (Life)
+- [DNA & Genes](#dna) (Life)
 - [Ecosystem & Evolution](#ecosystem) (Life)
 - [Epidemic Spread](#epidemic) (Life)
 - [Lessons and challenges](#lessons-and-challenges)
@@ -696,6 +697,106 @@ Inside a living cell: diffusion through the membrane, osmosis that swells or shr
 - Goldman (1943); Hodgkin & Katz (1949), membrane potential
 - Alberts et al., Molecular Biology of the Cell
 - Skou (1957), the Na⁺/K⁺-ATPase
+
+<a id="dna"></a>
+
+## DNA & Genes
+
+**Category:** Life · **Link:** `#dna` · **Time unit:** s
+
+The double helix base by base: base pairing and melting, a replication fork with leading and lagging strands, and a gene being transcribed into mRNA and translated into protein. Mutate bases, insert or delete them, damage DNA with UV light and watch repair.
+
+**Model.** A short stretch of B-DNA at base-pair resolution. Each enzyme follows simple rules, and enzymes are slowed so you can watch them.
+
+### Scenarios
+
+| Scenario | Link |
+|---|---|
+| The double helix | `#dna/helix` |
+| Melting: A–T-rich vs. G–C-rich DNA | `#dna/melting` |
+| Replication fork | `#dna/replication` |
+| Gene → mRNA → protein (β-globin) | `#dna/expression` |
+| Sickle-cell mutation (one base changed) | `#dna/sickle` |
+| UV damage blocks transcription | `#dna/uv` |
+
+### Parameters
+
+| Parameter | Link key | Range | Default |
+|---|---|---|---|
+| Time speed (×) | `speed` | 0.1 – 10 (log scale) | 1 |
+| Temperature (°C) | `temperature` | 0 – 110 | 37 |
+| Salt, Na⁺ (mM) | `salt` | 10 – 1000 (log scale) | 150 |
+| Drawing | `view` | Double helix, Flat ladder (read the bases) | Double helix |
+| Replication fork speed (nt/s) | `forkSpeed` | 1 – 40 | 6 |
+| Okazaki fragment length (nt) | `okazaki` | 6 – 40 | 14 |
+| Polymerase error rate (per nt) | `errorRate` | 0.000001 – 0.2 (log scale) | 0.01 |
+| Proofreading (100× fewer errors) | `proofreading` | on / off | on |
+| Mismatch repair | `mismatchRepair` | on / off | on |
+| Transcription speed (nt/s) | `txRate` | 1 – 60 | 12 |
+| Translation speed (codons/s) | `tlRate` | 0.5 – 20 | 3 |
+| Transcription starts (per min, strong promoter) | `initiation` | 0 – 30 | 8 |
+| Ribosome loading (per mRNA per min) | `ribosomes` | 0 – 60 | 20 |
+| mRNA half-life (s) | `mrnaLife` | 5 – 300 | 60 |
+| DNA repair (per lesion per min) | `repair` | 0 – 20 | 2 |
+
+### Things you can add
+
+- Insert base pair A–T
+- Insert base pair T–A
+- Insert base pair G–C
+- Insert base pair C–G
+- RNA polymerase (binds the promoter)
+- Ribosome (on the nearest mRNA)
+- Start replication (from the left end)
+- Nucleotides (dNTP) ×100
+
+### Tool meanings
+
+| Tool | In this simulation |
+|---|---|
+| Energy | **UV light (thymine dimers)** (hold Shift or tick Invert: **Repair light (photolyase)**) |
+| Add | Adds the kind chosen in *Object to add* (list above) |
+| Inspect | Shows and edits the clicked object's properties |
+
+### Statistics
+
+| Statistic | Charted |
+|---|---|
+| Status |  |
+| Length (bp) |  |
+| G–C content (%) |  |
+| Predicted melting point (°C) |  |
+| Melted base pairs (%) | ✓ |
+| Mismatched pairs |  |
+| Thymine dimers (UV damage) |  |
+| mRNA made |  |
+| Proteins made | ✓ |
+
+### Equations
+
+1. B-DNA: 0.34 nm rise per base pair, 10.5 bp per turn, 2 nm diameter
+2. Pair opening (Metropolis): ΔG_closed = ΔH·(1 − T/T_i) per pair + J = 4 kT per boundary between paired and melted DNA
+3. Local melting point T_i = 81.5 + 16.6·log₁₀[Na⁺] °C (+41 for G–C); predicted Tm = 81.5 + 16.6·log₁₀[Na⁺] + 0.41·%GC (long-DNA limit)
+4. Replication: error rate ε per nucleotide, ×1/100 with proofreading; mismatch repair corrects the new strand
+5. Promoter strength = (matches to TTGACA + TATAAT ÷ 12)⁴; ribosome loading ∝ (best match to AGGAGG ÷ 6)³
+6. Translation: standard genetic code from the first AUG after the ribosome binding site to the first stop codon
+
+### Simplifications
+
+- The strands are tethered: melted DNA always re-anneals in register, so there is no strand-separation entropy and short DNA melts near the long-DNA Tm (free oligonucleotides melt lower, by about 675/N °C). No supercoiling.
+- ΔH ≈ 35 kJ/mol for every pair; real nearest-neighbour energies depend on the neighbouring pairs.
+- One replication fork moves right from the left end (a real origin fires two). The RNA primers at the very ends are never replaced: the end-replication problem that telomeres solve.
+- Enzymes are 10–100× slower than real ones (E. coli DNA polymerase ~1000 nt/s, RNA polymerase ~50 nt/s, ribosomes ~15 amino acids/s).
+- Transcription and translation are coupled, as in bacteria. The gene is the start of human β-globin (HBB) behind a bacterial promoter, as on an expression plasmid; no introns, splicing or protein folding.
+- Termination happens at the annotated terminator. UV only makes thymine dimers; repair is a fixed rate per lesion, 10× faster under a stalled RNA polymerase (transcription-coupled repair).
+
+### Further reading
+
+- Watson & Crick (1953); Franklin & Gosling (1953)
+- Marmur & Doty (1962); Schildkraut & Lifson (1965), DNA melting
+- SantaLucia (1998), nearest-neighbour thermodynamics of DNA
+- Okazaki et al. (1968), discontinuous DNA replication
+- Ingram (1957), the sickle-cell haemoglobin mutation; Alberts et al., Molecular Biology of the Cell
 
 <a id="ecosystem"></a>
 
