@@ -34,6 +34,7 @@ export const TIME_MAPS = {
   stars: { kind: 'rate', factor: (p) => p.myrPerSecond },
   mechanics: { kind: 'rate', factor: (p) => p.slowmo },
   cell: { kind: 'rate', factor: (p) => p.speed },
+  dna: { kind: 'rate', factor: (p) => p.speed },
   atom: { kind: 'rate', factor: () => 1 },
   weather: { kind: 'per-step', amount: (p) => p.dt * p.stepsPerFrame },
   atoms: { kind: 'per-step', amount: (p) => p.dt * p.speed },

@@ -291,6 +291,14 @@ const SHOTS = {
     await open(page, '#cell/respiration', 6000);
     await save(page, 'sim-cell');
   },
+  async 'sim-dna'(page) {
+    await open(page, '#dna/expression', 14000);
+    await save(page, 'sim-dna');
+  },
+  async 'dna-replication'(page) {
+    await open(page, '#dna/replication', 6000);
+    await save(page, 'dna-replication');
+  },
   async 'sim-ecosystem'(page) {
     await open(page, '#ecosystem/balanced?colorBy=speed', 10000);
     await page.mouse.click(...await canvasPoint(page, 0.5, 0.5));

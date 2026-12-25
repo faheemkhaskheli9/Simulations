@@ -492,6 +492,30 @@ water, cell in syrup.
 - Inspect a membrane protein and set *Working* to *No* to block it.
 - Remove the glucose transporters and see glucose stay outside.
 
+### DNA & Genes · Life
+
+![A gene being transcribed into mRNA and translated by a ribosome](images/sim-dna.jpg)
+
+A stretch of DNA, base pair by base pair. Each pair opens and closes with thermal motion, so
+the helix melts near its predicted melting point, and G–C pairs (three hydrogen bonds) hold
+longer than A–T pairs (two). A replication fork copies the DNA; a gene is transcribed into
+mRNA and translated into protein with the genetic code. The gene is the start of human
+β-globin, the protein that sickle-cell anaemia changes.
+
+![A replication fork: helicase, leading strand, Okazaki fragments](images/dna-replication.jpg)
+
+**Scenarios:** the double helix, melting (A–T-rich vs. G–C-rich), replication fork, gene →
+mRNA → protein, the sickle-cell mutation, UV damage that blocks transcription.
+
+**Try this**
+- *Melting*: raise the temperature past the *Predicted melting point*, then lower the salt.
+- *Gene*: Inspect a base in codon 7 and change GAG to GTG. *Effect of mutations* reports
+  *missense: E7V*, the sickle-cell change. Remove one base instead for a frameshift.
+- Break the −10 box (TATAAT) and watch mRNA production stop.
+- *Replication*: turn off proofreading and mismatch repair and count the red mismatches.
+- *UV*: shine UV (Energy) on the gene, then use the repair light (Shift + Energy).
+- Drag across the DNA with Force to pull the strands apart; they zip back up.
+
 ### Ecosystem & Evolution · Life
 
 ![Prey coloured by their speed gene](images/sim-ecosystem.jpg)
