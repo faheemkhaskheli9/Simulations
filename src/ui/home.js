@@ -66,12 +66,14 @@ export class HomeScreen {
     learn.addEventListener('click', () => { this.dialog.close(); this.app.lessons.showCatalogue(); });
     const world = el('button', { className: 'primary', textContent: '🌍 Enter the 3D world', title: 'Every simulation in one world you can fly through, from galaxies to atoms' });
     world.addEventListener('click', () => { this.dialog.close(); location.hash = '#world'; });
+    const arcade = el('button', { className: 'primary', textContent: '🎮 Play the Arcade', title: 'Walk through a 3D arcade and play any simulation' });
+    arcade.addEventListener('click', () => { this.dialog.close(); location.hash = '#arcade'; });
     const keep = el('input', { type: 'checkbox', checked: !storage.get(HIDE_KEY) });
     keep.addEventListener('change', () => (keep.checked ? storage.remove(HIDE_KEY) : storage.set(HIDE_KEY, '1')));
 
     $('#home-body').replaceChildren(
       el('p', { className: 'muted', textContent: 'Pick a simulation to explore. Every one uses the same six tools: inspect, move, add, remove, push and add energy. Change anything while it runs.' }),
-      el('div', { className: 'home-actions' }, learn, world, el('label', { className: 'check small' }, keep, ' Show this screen at startup')),
+      el('div', { className: 'home-actions' }, learn, world, arcade, el('label', { className: 'check small' }, keep, ' Show this screen at startup')),
       grid,
     );
   }

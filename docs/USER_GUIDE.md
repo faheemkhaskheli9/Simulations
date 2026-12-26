@@ -20,9 +20,10 @@ world: atoms, cells, ecosystems, weather, climate, planets, stars and galaxies.
 10. [Phones and tablets](#10-phones-and-tablets)
 11. [The simulations, one by one](#11-the-simulations-one-by-one)
 12. [The 3D world](#12-the-3d-world)
-13. [Keyboard shortcuts](#13-keyboard-shortcuts)
-14. [Troubleshooting](#14-troubleshooting)
-15. [Glossary](#15-glossary)
+13. [The Simulation Arcade](#13-the-simulation-arcade)
+14. [Keyboard shortcuts](#14-keyboard-shortcuts)
+15. [Troubleshooting](#15-troubleshooting)
+16. [Glossary](#16-glossary)
 
 ---
 
@@ -62,6 +63,8 @@ also works without a network connection.
 4. Press **🎓 Learn** for a guided lesson.
 5. Press **🌍 World** to fly through all the simulations in one 3D world, from colliding
    galaxies down to a single atom (see [The 3D world](#12-the-3d-world)).
+6. Press **🎮 Arcade** to walk through a game hall and play any simulation from its booth
+   (see [The Simulation Arcade](#13-the-simulation-arcade)).
 
 ---
 
@@ -715,7 +718,51 @@ classic view; you can also pick *Low quality* yourself.
 
 ---
 
-## 13. Keyboard shortcuts
+## 13. The Simulation Arcade
+
+The **Arcade** is a game-style way into every simulation. You walk, first person, through
+a neon hall with one **booth** per simulation. Each booth's screen shows its simulation
+running live. Open it with **🎮 Arcade** in the top bar, *Play the Arcade* on the welcome
+screen, or an `#arcade` link.
+
+![The arcade hall: booths with live screens around the central pillar](images/arcade-hall.jpg)
+
+| Do this | To |
+|---|---|
+| `W` `A` `S` `D` / arrow keys | Walk |
+| `Shift` (hold) | Run |
+| Drag, or click to lock the mouse | Look around (`Esc` releases the mouse) |
+| `E`, `Enter` or click | Play the booth you are facing (a prompt shows when one is in reach) |
+| `Tab` or **☰ Simulations** | Pick any simulation from a menu, without walking there |
+
+Playing a booth opens its **console**:
+
+- **Level select**: every scenario of the simulation, as buttons.
+- **❚❚ Pause / ▶ Play**, **↺ Reset** (`R`) and a **Speed** slider (⅛× to 8×).
+- **🎲 Randomize** gives every parameter a random value (time-step and speed settings
+  stay as they are), for surprising results.
+- **Parameters**: a slider, switch or menu for every parameter, applied as you move it.
+- **Live readout**: the simulation's statistics.
+- **🔬 Open in the full lab** takes the simulation, with your parameter changes, to the
+  classic view for the tools, chart, lessons and sharing.
+
+Scroll over the screen to zoom, drag to pan, and double-click to fit. `Esc` or
+**⟵ Back to the hall** returns you to the booth, and the booth keeps your changes.
+
+![The console: level select, parameters and the live simulation](images/arcade-console.jpg)
+
+**XP and badges.** Playing a simulation for the first time earns 50 XP, each new scenario
+20 XP and each parameter change 5 XP. Every 250 XP is a level. **🏅 Badges** lists the
+badges: *First Run*, *Explorer* (5 simulations), *Tinkerer* (10 changes), *Scenario
+Hopper* (10 scenarios), *Mad Scientist* (50 changes) and *Completionist* (all of them).
+Progress is kept in this browser.
+
+Links: `#arcade` opens the hall; `#arcade/<simulation>/<scenario>` opens a console
+directly, e.g. `#arcade/dna/replication`. The arcade needs WebGL2, like the 3D world.
+
+---
+
+## 14. Keyboard shortcuts
 
 | Key | Action |
 |---|---|
@@ -740,7 +787,7 @@ On a Mac, use `⌘` instead of `Ctrl`.
 
 ---
 
-## 14. Troubleshooting
+## 15. Troubleshooting
 
 | Problem | Fix |
 |---|---|
@@ -757,7 +804,7 @@ On a Mac, use `⌘` instead of `Ctrl`.
 
 ---
 
-## 15. Glossary
+## 16. Glossary
 
 | Term | Meaning |
 |---|---|
