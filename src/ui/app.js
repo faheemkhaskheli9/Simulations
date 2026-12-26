@@ -71,6 +71,7 @@ export class App {
       else location.hash = simSelect.value;
     });
     $('#game-btn').addEventListener('click', () => { location.hash = '#game/prime'; });
+    $('#arcade-btn').addEventListener('click', () => { location.hash = '#arcade'; });
     $('#world-btn').addEventListener('click', () => {
       if (this.stage) this.stage.openIn2D();
       else location.hash = '#world';
@@ -166,6 +167,11 @@ export class App {
   }
 
   routeFromHash() {
+    if (/^#arcade(\/|\?|$)/.test(location.hash)) {
+      this.enterArcade(location.hash);
+      return;
+    }
+    this.arcadeStage?.hide();
     if (/^#game(\/|\?|$)/.test(location.hash)) {
       this.enterGame(location.hash);
       return;
@@ -348,6 +354,34 @@ export class App {
     s.classList.toggle('error', isError);
     clearTimeout(this.statusTimer);
     this.statusTimer = setTimeout(() => { s.textContent = ''; }, isError ? 6000 : 2500);
+  }
+
+  // ---------- the Simulation Arcade ----------
+
+  /** Open the first-person arcade hall (loaded on first use). */
+  async enterArcade(hash) {
+    if (this.stage) this.exitWorld();
+    this.gameStage?.hide();
+    if (this.arcadeStage) {
+      this.arcadeStage.show(hash);
+      return;
+    }
+    if (this.enteringArcade) return;
+    this.enteringArcade = true;
+    try {
+      const { webgl2Available } = await import('../world/engine/gl.js');
+      if (!webgl2Available()) throw new Error('WebGL2 is not available');
+      const { ArcadeStage } = await import('../arcade/ui/arcade-stage.js');
+      if (!/^#arcade(\/|\?|$)/.test(location.hash)) return; // Route changed during lazy loading.
+      this.arcadeStage = new ArcadeStage(this);
+      this.arcadeStage.show(location.hash);
+    } catch (err) {
+      console.error(err);
+      this.status('The arcade could not start: ' + err.message, true);
+      location.hash = '#gravity';
+    } finally {
+      this.enteringArcade = false;
+    }
   }
 
   // ---------- separate, fiction-labeled OMNIVERSE inspector ----------
@@ -767,6 +801,11 @@ export class App {
     this.lastFrame = now;
     if (this.gameStage?.visible) {
       requestAnimationFrame((t) => this.frame(t)); // Pause science while inspecting fictional rules.
+      return;
+    }
+    if (this.arcadeStage?.visible) {
+      try { this.arcadeStage.frame(now, dt); } catch (err) { console.error(err); }
+      requestAnimationFrame((t) => this.frame(t)); // The arcade runs its own simulations.
       return;
     }
     if (!this.sim && !this.stage) {
