@@ -38,7 +38,8 @@ Earth & Moon and binary-star experiments from Gravity & Orbits.
 |---|---|---|---|---|
 | Subatomic / atomic | **Atomic Structure** | Shell model, electron transitions and emission spectra, ionisation, isotopes, α/β decay | P1 | ✅ Done |
 | Nuclear | **Nuclear Physics** | Half-life statistics with many nuclei, fission chain reactions, fusion | P2 | Partly covered by Atomic Structure (decay chains) |
-| Molecular | **Chemical Reactions** | Reaction kinetics, equilibrium, catalysts, acids and bases | P2 | |
+| Molecular | **Chemical Reactions** | Reaction kinetics, equilibrium, catalysts, acids and bases | P2 | ✅ Done (acids and bases still to come) |
+| Molecular | **Thermodynamics** | Gas laws, adiabatic processes, heat engines, heat flow, entropy | P2 | ✅ Done |
 | Cellular | **Cell Biology** | Diffusion and osmosis, membrane transport, respiration, membrane potential | P1 | ✅ Done (mitosis and enzyme kinetics still to come) |
 | Molecular | **DNA & Genes** | Base pairing and melting, replication fork, transcription and translation, mutations, UV damage and repair | P2 | ✅ Done |
 | Cellular | **Bacterial Colonies** | Growth on nutrients, antibiotic resistance, quorum sensing | P2 | |
@@ -47,7 +48,7 @@ Earth & Moon and binary-star experiments from Gravity & Orbits.
 | Classical | **Mechanics Lab** | Springs, pendulums, rods, ropes, collisions | P1 | ✅ Done (rigid polygons still to come) |
 | Classical | **Waves & Optics** | Interference, diffraction, refraction, lenses | P2 | |
 | Classical | **Electromagnetism** | Fields of charges and currents, circuits, induction | P2 | |
-| Classical | **Fluid Dynamics** | Flow around obstacles, turbulence, buoyancy | P2 | |
+| Classical | **Fluid Dynamics** | Flow around obstacles, turbulence, buoyancy | P2 | ✅ Done (lattice Boltzmann; buoyancy still to come) |
 | Planetary | **Global Climate** | Energy balance, greenhouse gases, ice-albedo feedback, seasons | P1 | ✅ Done |
 | Planetary | **Plate Tectonics** | Convection, plates, volcanoes, earthquakes | P3 | |
 | Planetary | **Oceans & Tides** | Tidal forces, currents, the water cycle, erosion | P3 | |
@@ -94,6 +95,9 @@ Built as **Simulations World**, one 3D world containing every simulation: see th
 | Climate | 1D zonal model; ice cover is a smooth function of temperature rather than true sea-ice physics | Land/ocean split, sea-ice thermodynamics |
 | Atomic Structure | Screened hydrogen-like energies are only accurate for hydrogen and hydrogen-like ions; stability rule misses some odd-odd nuclei (e.g. Co-60) | Tabulated levels and nuclide data |
 | Cell Biology | Each particle stands for many molecules; time is accelerated; no cell division yet | Mitosis, enzyme kinetics |
+| Chemical Reactions | 2D hard discs; only two-in, two-out reactions; barriers scaled down to a few kJ/mol | Association reactions with a third body, acids and bases |
+| Thermodynamics | 2D hard-disc argon; finite-time engine cycle only (no quasi-static Carnot cycle) | Programmable cycles (Carnot, Otto, Stirling), real-gas attraction |
+| Fluid Dynamics | BGK collision limits the Reynolds number to a few hundred; 2D only; staircase obstacles | MRT/entropic collision, buoyancy and heat, curved boundaries |
 | DNA & Genes | Same ΔH for every pair (no nearest-neighbour table); one fork; enzymes slowed; no introns, splicing or folding | Nearest-neighbour energies, bidirectional origin, eukaryotic gene |
 | Mechanics | Circles only; no friction model beyond rolling damping | Rigid polygons, Coulomb friction |
 | Platform | No analytics | Privacy-friendly, opt-in usage metrics |

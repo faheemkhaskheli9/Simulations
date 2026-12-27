@@ -35,11 +35,14 @@ export const TIME_MAPS = {
   mechanics: { kind: 'rate', factor: (p) => p.slowmo },
   cell: { kind: 'rate', factor: (p) => p.speed },
   dna: { kind: 'rate', factor: (p) => p.speed },
+  reactions: { kind: 'rate', factor: (p) => p.speed },
+  thermo: { kind: 'rate', factor: (p) => p.speed },
   atom: { kind: 'rate', factor: () => 1 },
   weather: { kind: 'per-step', amount: (p) => p.dt * p.stepsPerFrame },
   atoms: { kind: 'per-step', amount: (p) => p.dt * p.speed },
   ecosystem: { kind: 'per-step', amount: (p) => 0.5 * p.speed },
   epidemic: { kind: 'per-step', amount: (p) => 0.1 * p.speed },
+  fluids: { kind: 'per-step', amount: (p) => p.stepsPerFrame },
 };
 
 /**

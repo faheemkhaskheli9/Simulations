@@ -299,6 +299,22 @@ const SHOTS = {
     await open(page, '#dna/replication', 6000);
     await save(page, 'dna-replication');
   },
+  async 'sim-reactions'(page) {
+    await open(page, '#reactions/catalyst', 5000);
+    await save(page, 'sim-reactions');
+  },
+  async 'sim-thermo'(page) {
+    await open(page, '#thermo/engine', 12000);
+    await save(page, 'sim-thermo');
+  },
+  async 'sim-fluids'(page) {
+    await open(page, '#fluids/cylinder', 14000);
+    await save(page, 'sim-fluids');
+  },
+  async 'fluids-airfoil'(page) {
+    await open(page, '#fluids/airfoil', 9000);
+    await save(page, 'fluids-airfoil');
+  },
   async 'arcade-hall'(page) {
     await page.goto(BASE + '#arcade');
     await page.waitForFunction(() => window.app?.arcadeStage?.visible);

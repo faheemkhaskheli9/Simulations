@@ -189,6 +189,9 @@ sets the rate. Its meaning depends on the world, and the label under the tool sa
 | Stellar Life Cycles | matter (accretion) / compresses gas | strips mass |
 | Atomic Structure | light (excites electrons) | stimulated emission |
 | Atoms & Molecules | heat | cools |
+| Chemical Reactions | heat | cools |
+| Thermodynamics | heat | cools |
+| Fluid Dynamics | dye | removes dye |
 | Mechanics Lab | shaking | braking |
 | Weather & Atmosphere | heat to the air | cools the air |
 | Global Climate | heat to latitudes | cools them |
@@ -420,6 +423,82 @@ flatten everything back onto the plane.
   places. Raise *Target temperature* past about 80 K (real argon melts at 84 K) and the
   crystal melts into a droplet.
 
+### Chemical Reactions · Matter
+
+![Molecules reacting faster near catalyst plates, with the energy diagram](images/sim-reactions.jpg)
+
+Collision theory with molecules you can watch: they fly and collide as hard discs, and a
+collision between the right partners turns into a reaction only if it is hard enough:
+its energy along the line of centres must beat the **activation energy Eₐ**. The products
+leave with the collision energy plus the **reaction heat**, so exothermic reactions heat
+the gas and endothermic ones cool it. Momentum and energy are conserved in every collision.
+The panel on the right shows the energy along the reaction (with and without the catalyst)
+and a histogram of recent collision energies: only the orange bars, beyond Eₐ, can react.
+
+**Scenarios:** reversible reaction reaching equilibrium, rate vs. temperature, a catalyst
+lowers the barrier, exothermic thermal runaway (insulated), endothermic cooling, and
+Le Chatelier.
+
+**Try this**
+- *Rate vs. temperature*: raise *Wall temperature* from 300 K to 600 K and watch the
+  *Forward reactions* rate jump (Arrhenius: rate ∝ e^(−Eₐ/RT)).
+- *A catalyst*: untick *Catalyst plates* and compare; with them, collisions next to the
+  grey plates react far more often.
+- *Le Chatelier*: let it settle, then use **Add** with *Puff of 20 reactant molecules* a
+  few times: more AB forms until *Q* returns to the same value.
+- *Thermal runaway*: the box is insulated, so each reaction heats the gas and speeds up the
+  next ones. Tick *Walls hold the temperature* to tame it.
+- Lower the *Steric factor* to make only well-aimed collisions count.
+
+### Thermodynamics · Matter
+
+![A heat engine: a crank-driven piston, its PV loop and the speed distribution](images/sim-thermo.jpg)
+
+A gas of argon atoms in a cylinder. The piston is either free and pressed down by a load,
+driven by a crank (a heat engine), or a fixed lid. The floor is a heat reservoir or
+insulated, and a dividing wall can separate two gases. Pressure is measured from the
+atoms' impulses on the walls and compared with the ideal-gas law *P·A = N·k·T*; heat,
+work and entropy are counted, the PV diagram is traced live, and the speed histogram is
+drawn against the Maxwell–Boltzmann curve. Atoms are coloured by speed.
+
+**Scenarios:** Boyle's law, Charles's law, adiabatic compression, heat engine, heat flow
+from hot to cold, and free expansion.
+
+**Try this**
+- *Boyle's law*: double the *Load on the piston*; the area halves at constant temperature.
+- *Charles's law*: raise *Reservoir temperature*; the gas expands at constant pressure.
+- *Adiabatic*: the floor is insulated, so adding load heats the gas (no heat flows in).
+- *Heat engine*: the floor is hot while the gas expands and cold while it is compressed.
+  Compare *Engine efficiency* with the *Carnot limit*; slow the cycle with *Cycle period*
+  and the efficiency climbs.
+- *Free expansion*: the gas starts in the left half and fills the box; *Entropy change*
+  rises to about N·k·ln 2 and never comes back.
+
+### Fluid Dynamics · Matter
+
+![Vortices shed alternately behind a cylinder](images/sim-fluids.jpg)
+
+Air or water flowing in two dimensions, computed with the lattice Boltzmann method on a
+160 × 64 grid. The **Reynolds number** Re = U·L/ν (speed × size / viscosity) decides what
+happens: smooth, steady flow at low Re; a wake that sheds vortices alternately at higher
+Re. Drag and lift on the obstacle are measured from the momentum it exchanges with the
+fluid; the Strouhal number gives the shedding frequency. Choose what to show: vorticity,
+speed, pressure or dye.
+
+![Flow speed around a wing at 10° angle of attack](images/fluids-airfoil.jpg)
+
+**Scenarios:** Kármán vortex street, steady wake at low Re, wing at 10°, pipe flow
+(Poiseuille), backward-facing step, lid-driven cavity, and an empty wind tunnel.
+
+**Try this**
+- *Kármán vortex street*: raise *Viscosity* until the shedding stops (Re below about 47).
+- *Wing*: switch *Show* to *Pressure*: low pressure above the wing, high below = lift.
+- *Pipe flow*: the white line is the measured velocity profile, the dashed one the
+  parabola of theory.
+- Use **Add** to paint walls or drop cylinders, **Remove** to erase them, **Force** to push
+  the fluid and **Energy** to inject dye.
+- Keep the *Mach number* below 0.3: faster flows break the model's assumptions.
+
 ### Mechanics Lab · Classical
 
 ![A heavy ball resting on a rope bridge](images/sim-mechanics.jpg)
@@ -565,7 +644,7 @@ The **3D world** puts every simulation into one continuous space that you fly th
 from colliding galaxies down to a single atom. Each simulation is a **site** at the place
 where it happens: the galaxies in deep space, a star nursery in the Orion Arm, the planets
 in the Solar System, the climate on the Earth's globe, a thunderstorm, a savanna and a
-town in a valley, a mechanics lab and a microscope on a science campus, molecules in a
+town in a valley, a mechanics lab, a chemistry bench, a wind tunnel, a heat engine and a microscope on a science campus, molecules in a
 sample chamber and, at the bottom, one atom. The tools, panels, lessons, undo, save and
 share links all work as in the classic view.
 

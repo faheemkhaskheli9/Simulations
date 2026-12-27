@@ -11,6 +11,9 @@ For how to use the app, see the [User Guide](USER_GUIDE.md).
 - [Stellar Life Cycles](#stars) (Space)
 - [Atomic Structure](#atom) (Matter)
 - [Atoms & Molecules](#atoms) (Matter)
+- [Chemical Reactions](#reactions) (Matter)
+- [Thermodynamics](#thermo) (Matter)
+- [Fluid Dynamics](#fluids) (Matter)
 - [Mechanics Lab](#mechanics) (Classical)
 - [Weather & Atmosphere](#weather) (Earth)
 - [Global Climate](#climate) (Earth)
@@ -360,6 +363,266 @@ Molecular dynamics with Lennard-Jones forces, ionic charges and covalent bonding
 
 - Allen & Tildesley, Computer Simulation of Liquids
 - Frenkel & Smit, Understanding Molecular Simulation
+
+<a id="reactions"></a>
+
+## Chemical Reactions
+
+**Category:** Matter · **Link:** `#reactions` · **Time unit:** ps
+
+Collision theory with real molecules in motion: reactions happen only when partners hit hard enough. Change temperature, activation energy, reaction heat and catalysts; watch rates, equilibrium (Le Chatelier) and thermal runaway.
+
+**Model.** Hard-disc gas in which X + Y ⇌ P + Q reacts when the collision energy along the line of centres exceeds the activation energy.
+
+### Scenarios
+
+| Scenario | Link |
+|---|---|
+| Reversible reaction reaches equilibrium | `#reactions/equilibrium` |
+| Rate vs. temperature (Arrhenius) | `#reactions/temperature` |
+| A catalyst lowers the barrier | `#reactions/catalyst` |
+| Exothermic: thermal runaway (insulated) | `#reactions/combustion` |
+| Endothermic: the gas cools itself | `#reactions/endothermic` |
+| Le Chatelier: add A₂ to an equilibrium | `#reactions/lechatelier` |
+
+### Parameters
+
+| Parameter | Link key | Range | Default |
+|---|---|---|---|
+| Speed (ps per second) | `speed` | 20 – 4000 (log scale) | 250 |
+| Wall temperature (K) | `temperature` | 50 – 2500 | 400 |
+| Walls hold the temperature (heat bath) | `thermostat` | on / off | on |
+| Activation energy Eₐ (kJ/mol) | `Ea` | 0 – 30 | 9 |
+| Reaction heat ΔH (kJ/mol, < 0 releases heat) | `dH` | -50 – 20 | -4 |
+| Reverse reaction allowed | `reverse` | on / off | on |
+| Steric factor (right orientation) | `steric` | 0.02 – 1 | 1 |
+| Catalyst plates | `catalyst` | on / off | off |
+| Catalyst lowers Eₐ by (kJ/mol) | `catDrop` | 0 – 25 | 10 |
+| Show energy diagram | `showEnergy` | on / off | on |
+
+### Things you can add
+
+- A₂ molecule
+- B₂ molecule
+- AB molecule
+- Fuel F molecule
+- O₂ molecule
+- Product P molecule
+- Product W molecule
+- Puff of 20 reactant molecules
+
+### Tool meanings
+
+| Tool | In this simulation |
+|---|---|
+| Energy | **Heat** (hold Shift or tick Invert: **Cool**) |
+| Add | Adds the kind chosen in *Object to add* (list above) |
+| Inspect | Shows and edits the clicked object's properties |
+
+### Statistics
+
+| Statistic | Charted |
+|---|---|
+| Reaction |  |
+| A₂ | ✓ |
+| B₂ | ✓ |
+| AB | ✓ |
+| Gas temperature |  |
+| Forward reactions |  |
+| Reverse reactions |  |
+| Reaction quotient Q |  |
+| Collisions above Eₐ (Arrhenius e^(−Eₐ/RT)) |  |
+| Heat taken from walls |  |
+| Reactions so far (fwd / rev) |  |
+
+### Equations
+
+1. Collision energy E = ½·μ·(v_rel·n)², μ = m₁m₂/(m₁+m₂)
+2. React if E > Eₐ (Eₐ − ΔEcat near a catalyst) and a random number < steric factor p
+3. Reverse barrier Eₐ,rev = Eₐ − ΔH; the products share E_rel − ΔH (energy and momentum conserved)
+4. Rate ∝ p·Z·exp(−Eₐ/RT) (Arrhenius); at equilibrium Q = [AB]²/([A₂][B₂]) settles to K
+5. Temperature from ⟨½mv²⟩ = RT (two dimensions)
+
+### Simplifications
+
+- Two-dimensional hard discs; no forces between molecules except at contact.
+- Every reaction has two reactants and two products, so a single collision conserves momentum and energy.
+- Barriers are a few kJ/mol (scaled down) so that reactions happen within seconds of screen time.
+- Thermostatted walls re-emit molecules at the wall temperature; insulated walls are perfectly elastic.
+
+### Further reading
+
+- Atkins & de Paula, Physical Chemistry — collision theory and the Arrhenius equation
+- Le Chatelier (1884), shifts of chemical equilibrium
+
+<a id="thermo"></a>
+
+## Thermodynamics
+
+**Category:** Matter · **Link:** `#thermo` · **Time unit:** ps
+
+A gas of atoms under a piston: the gas laws (Boyle, Charles), adiabatic compression, a heat engine on a PV diagram, heat flowing from hot to cold, and entropy rising when a gas expands. Every number comes from atoms bouncing.
+
+**Model.** Hard-disc argon in a 2D cylinder with a massive piston, thermal walls and a heat-conducting divider.
+
+### Scenarios
+
+| Scenario | Link |
+|---|---|
+| Boyle's law: change the load (constant T) | `#thermo/boyle` |
+| Charles's law: heat the gas (constant P) | `#thermo/charles` |
+| Adiabatic: insulated, add load to compress | `#thermo/adiabatic` |
+| Heat engine: PV loop and efficiency | `#thermo/engine` |
+| Heat flows from hot to cold | `#thermo/heatflow` |
+| Free expansion: entropy rises | `#thermo/expansion` |
+
+### Parameters
+
+| Parameter | Link key | Range | Default |
+|---|---|---|---|
+| Speed (ps per second) | `speed` | 5 – 600 (log scale) | 80 |
+| Reservoir temperature (K) | `temperature` | 50 – 1500 | 300 |
+| Floor | `bottom` | Heat reservoir (thermal contact), Insulated (adiabatic) | Heat reservoir (thermal contact) |
+| Piston | `piston` | Free, pressed down by the load, Driven by a crank (heat engine), Fixed lid | Free, pressed down by the load |
+| Load on the piston (mN/m) | `load` | 0.05 – 3 | 0.35 |
+| Piston mass (amu) | `pistonMass` | 200 – 20000 (log scale) | 2000 |
+| Piston friction (1/ps) | `friction` | 0 – 0.2 | 0.01 |
+| Dividing wall | `divider` | None, Insulating, Conducts heat | None |
+| Engine: hot reservoir (K) | `hotT` | 100 – 1500 | 900 |
+| Engine: cold reservoir (K) | `coldT` | 50 – 1000 | 250 |
+| Engine: cycle period (ps) | `period` | 40 – 3000 (log scale) | 600 |
+| Atoms collide with each other | `collisions` | on / off | on |
+
+### Things you can add
+
+- Atom (at the reservoir temperature)
+- Hot atom (5× the temperature)
+- Puff of 20 atoms
+
+### Tool meanings
+
+| Tool | In this simulation |
+|---|---|
+| Energy | **Heat** (hold Shift or tick Invert: **Cool**) |
+| Add | Adds the kind chosen in *Object to add* (list above) |
+| Inspect | Shows and edits the clicked object's properties |
+
+### Statistics
+
+| Statistic | Charted |
+|---|---|
+| Atoms |  |
+| Gas temperature | ✓ |
+| Area (2D volume) | ✓ |
+| Pressure (measured on the piston) | ✓ |
+| Ideal-gas pressure NkT/A |  |
+| PA / NkT (1 = ideal gas) |  |
+| Entropy change ΔS |  |
+| Heat in / out through the floor |  |
+| Work done by the gas |  |
+
+### Equations
+
+1. Ideal gas (2D): P·A = N·k·T, with ⟨½mv²⟩ = kT
+2. Pressure measured as momentum given to the piston per time and length
+3. Adiabatic (2D monatomic): T·A^(γ−1) = const, γ = 2
+4. First law: ΔU = Q − W; engine efficiency η = W/Q_hot ≤ 1 − T_c/T_h (Carnot)
+5. Entropy (coarse-grained): S/k = Σ_cells n·ln(a_cell/n) + Σ N·ln T + const
+6. Maxwell–Boltzmann speeds (2D): f(v) = (m·v/kT)·exp(−m·v²/2kT)
+
+### Simplifications
+
+- Two dimensions; atoms are hard discs (radius 0.5 nm). Their own area makes PA/NkT about 1.1 instead of 1, as for a real gas.
+- Thermal walls re-emit atoms with a Maxwell–Boltzmann velocity at the wall temperature; other walls are elastic.
+- The piston has a finite mass and optional friction; the crank piston follows a prescribed motion.
+- The divider stores heat with a small heat capacity, so heat passes through it from the hot to the cold side.
+
+### Further reading
+
+- Callen, Thermodynamics and an Introduction to Thermostatistics
+- Schroeder, An Introduction to Thermal Physics
+
+<a id="fluids"></a>
+
+## Fluid Dynamics
+
+**Category:** Matter · **Link:** `#fluids` · **Time unit:** steps
+
+Air or water flowing past obstacles: a Kármán vortex street behind a cylinder, lift on a wing, flow in a pipe and behind a step, and a stirred cavity. Change the speed and viscosity (the Reynolds number), draw your own obstacles and inject dye.
+
+**Model.** Lattice Boltzmann (D2Q9, BGK) solution of the 2D Navier–Stokes equations at low Mach number.
+
+### Scenarios
+
+| Scenario | Link |
+|---|---|
+| Kármán vortex street (Re ≈ 70) | `#fluids/cylinder` |
+| Steady wake at low Re (Re ≈ 23) | `#fluids/wake` |
+| Wing at 10° angle of attack (lift) | `#fluids/airfoil` |
+| Pipe flow: parabolic profile (Poiseuille) | `#fluids/channel` |
+| Backward-facing step (recirculation) | `#fluids/step` |
+| Lid-driven cavity | `#fluids/cavity` |
+| Empty wind tunnel: draw your own | `#fluids/draw` |
+
+### Parameters
+
+| Parameter | Link key | Range | Default |
+|---|---|---|---|
+| Steps per frame | `stepsPerFrame` | 1 – 30 | 8 |
+| Flow speed U (cells/step) | `U` | 0.01 – 0.15 | 0.1 |
+| Viscosity ν (cells²/step) | `nu` | 0.005 – 0.2 (log scale) | 0.02 |
+| Show | `view` | Vorticity (spin: red ⟲, blue ⟳), Speed, Pressure, Dye | Vorticity (spin: red ⟲, blue ⟳) |
+| Dye streaks from the inlet | `streaks` | on / off | on |
+| Velocity arrows | `arrows` | on / off | off |
+
+### Things you can add
+
+- Wall (paint obstacle)
+- Cylinder (diameter 10)
+- Flat plate
+- Blob of dye
+
+### Tool meanings
+
+| Tool | In this simulation |
+|---|---|
+| Energy | **Inject dye** (hold Shift or tick Invert: **Remove dye**) |
+| Add | Adds the kind chosen in *Object to add* (list above) |
+| Inspect | Shows and edits the clicked object's properties |
+
+### Statistics
+
+| Statistic | Charted |
+|---|---|
+| Reynolds number Re = UL/ν |  |
+| Relaxation time τ |  |
+| Fastest flow | ✓ |
+| Mach number (keep < 0.3) |  |
+| Drag coefficient Cd | ✓ |
+| Lift coefficient Cl | ✓ |
+| Strouhal number St = fL/U |  |
+
+### Equations
+
+1. f_i(x + c_i, t + 1) = f_i − (f_i − f_i^eq)/τ
+2. f_i^eq = w_i·ρ·(1 + 3 c_i·u + 4.5 (c_i·u)² − 1.5 u²)
+3. ρ = Σ f_i, ρu = Σ f_i c_i; pressure p = ρ/3 (c_s² = 1/3)
+4. Kinematic viscosity ν = (τ − ½)/3; Reynolds number Re = U·L/ν
+5. Drag and lift from momentum exchange: F = Σ_boundary links 2 f_i c_i; C = 2F/(ρU²L)
+6. Strouhal number St = f·L/U from the period of the lift
+
+### Simplifications
+
+- Lattice units: one cell, one time step; flow speeds well below the lattice sound speed (Mach < 0.3).
+- Two-dimensional flow: no turbulence in the third direction, so wakes stay more orderly than in real 3D flow.
+- Obstacles are staircase approximations on the grid (half-way bounce-back).
+- The wind tunnel has free-slip top and bottom walls; the pipe and cavity have no-slip walls.
+
+### Further reading
+
+- Krüger et al., The Lattice Boltzmann Method: Principles and Practice (2017)
+- von Kármán (1911), vortex streets behind bluff bodies
+- Williamson (1996), Vortex dynamics in the cylinder wake
 
 <a id="mechanics"></a>
 
