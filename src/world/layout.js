@@ -72,7 +72,7 @@ export const PLACES = [
   {
     id: 'campus', parent: 'valley', label: 'Science Campus', unit: { name: 'm', metres: 1 }, size: 40,
     position: [11.6, 0.03, 5.9], enterAt: 4, exitAt: 12, ancestors: 0, sky: '#151b2c',
-    description: 'A physics hall with a mechanics lab and a microscope bench.',
+    description: 'A physics hall with a mechanics lab, a chemistry bench, a wind tunnel, a heat engine and a microscope bench.',
     view: { target: [0, 5, 0], offset: [0, 7, 30] },
     decor: [
       { kind: 'box', center: [0, -0.1, 0], size: [60, 0.2, 40], color: '#2a3247' },
@@ -83,6 +83,12 @@ export const PLACES = [
     sites: [
       { id: 'mechanics', sim: 'mechanics', scenario: 'cradle', label: 'Mechanics lab', type: 'surface', surface: 'plane',
         center: [0, 6.5, -8], width: 20, view: { offset: [0, 0, 20] } },
+      { id: 'reactions', sim: 'reactions', scenario: 'catalyst', label: 'Chemistry bench', type: 'surface', surface: 'plane',
+        center: [-17, 3.5, -6], width: 11, view: { offset: [0, 0, 12] } },
+      { id: 'fluids', sim: 'fluids', scenario: 'cylinder', label: 'Wind tunnel', type: 'surface', surface: 'plane',
+        center: [-17, 9.5, -6], width: 11, view: { offset: [0, 0, 12] } },
+      { id: 'thermo', sim: 'thermo', scenario: 'engine', label: 'Heat engine', type: 'surface', surface: 'plane',
+        center: [18, 5, -6], width: 9, view: { offset: [0, 0, 14] } },
     ],
   },
   {
