@@ -299,6 +299,25 @@ const SHOTS = {
     await open(page, '#dna/replication', 6000);
     await save(page, 'dna-replication');
   },
+  async 'arcade-hall'(page) {
+    await page.goto(BASE + '#arcade');
+    await page.waitForFunction(() => window.app?.arcadeStage?.visible);
+    await page.evaluate(() => {
+      const a = window.app.arcadeStage;
+      const b = a.booths[Math.round(a.booths.length * 0.27)];
+      a.player.pos = [-b.pos[0] * 0.2 - b.pos[2] * 0.25, 0, -b.pos[2] * 0.2 + b.pos[0] * 0.25];
+      a.player.yaw = Math.atan2(b.pos[0] - a.player.pos[0], -(b.pos[2] - a.player.pos[2]));
+      a.player.pitch = 0.05;
+    });
+    await page.waitForTimeout(2500);
+    await save(page, 'arcade-hall');
+  },
+  async 'arcade-console'(page) {
+    await page.goto(BASE + '#arcade/gravity/solar');
+    await page.waitForFunction(() => window.app?.arcadeStage?.playing);
+    await page.waitForTimeout(3000);
+    await save(page, 'arcade-console');
+  },
   async 'sim-ecosystem'(page) {
     await open(page, '#ecosystem/balanced?colorBy=speed', 10000);
     await page.mouse.click(...await canvasPoint(page, 0.5, 0.5));

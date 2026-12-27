@@ -19,6 +19,13 @@ rain feeds the savanna).
 
 ![A thunderstorm building in the Weather & Atmosphere simulation](docs/images/sim-weather.jpg)
 
+**New: the Simulation Arcade.** Press **🎮 Arcade** to walk through a neon game hall with
+one booth per simulation, each showing it live. Step up to a booth (or press `Tab` to pick
+any simulation), then play it: choose a level (scenario), move the parameter sliders, hit
+🎲 *Randomize*, and earn XP and badges as you explore.
+
+![The Simulation Arcade: booths with live simulations](docs/images/arcade-hall.jpg)
+
 📖 **New here? Read the illustrated [User Guide](docs/USER_GUIDE.md).** Every parameter, scenario and statistic is listed in the [Simulation Reference](docs/REFERENCE.md).
 
 ```bash
@@ -155,6 +162,8 @@ src/core/                   engine pieces shared by all simulations
 src/sims/                   one file per simulation module (+ index.js registry)
 src/lessons/                guided lessons and challenges, and the runner that checks them
 src/ui/                     camera, chart, tools and application UI
+src/arcade/                 the Simulation Arcade: hall layout and movement, XP and badges,
+  ui/arcade-stage.js        the first-person hall and the play console
 src/world/                  the 3D world: places, sites, couplings, saves and links
   engine/                   small WebGL2 engine: maths, rays, meshes, shaders, renderer, camera
   native/                   native 3D views (Gravity, the climate globe, terrain, weather, molecules, cell, atom)
