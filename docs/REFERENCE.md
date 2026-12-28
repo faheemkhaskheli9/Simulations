@@ -15,6 +15,7 @@ For how to use the app, see the [User Guide](USER_GUIDE.md).
 - [Thermodynamics](#thermo) (Matter)
 - [Fluid Dynamics](#fluids) (Matter)
 - [Mechanics Lab](#mechanics) (Classical)
+- [Waves & Optics](#waves) (Classical)
 - [Weather & Atmosphere](#weather) (Earth)
 - [Global Climate](#climate) (Earth)
 - [Cell Biology](#cell) (Life)
@@ -704,6 +705,88 @@ Newtonian mechanics: balls, pendulums, springs, ropes and collisions under gravi
 
 - Müller et al. (2007), Position Based Dynamics
 - Halliday, Resnick & Walker, Fundamentals of Physics
+
+<a id="waves"></a>
+
+## Waves & Optics
+
+**Category:** Classical · **Link:** `#waves` · **Time unit:** periods
+
+A ripple tank for light and sound: interference from two slits, diffraction, refraction into glass, a lens and a mirror focusing waves, and the Doppler effect up to a sonic boom. Change the wavelength, slit sizes, refractive index and source speed.
+
+**Model.** The 2D scalar wave equation solved with finite differences; glass slows the waves, walls reflect them, the borders absorb them.
+
+### Scenarios
+
+| Scenario | Link |
+|---|---|
+| Young's double slit (interference) | `#waves/doubleSlit` |
+| Single slit (diffraction) | `#waves/singleSlit` |
+| Two sources (interference pattern) | `#waves/twoSources` |
+| Refraction into a glass slab (Snell's law) | `#waves/refraction` |
+| A convex lens focuses a plane wave | `#waves/lens` |
+| A parabolic mirror focuses waves | `#waves/mirror` |
+| Doppler effect and the sonic boom | `#waves/doppler` |
+
+### Parameters
+
+| Parameter | Link key | Range | Default |
+|---|---|---|---|
+| Steps per frame | `stepsPerFrame` | 1 – 20 | 6 |
+| Wavelength λ (cells) | `lambda` | 5 – 40 | 12 |
+| Source strength | `amplitude` | 0.1 – 2 | 1 |
+| Slit width a (cells) | `slitWidth` | 2 – 40 | 6 |
+| Slit separation d (cells) | `slitSep` | 6 – 80 | 30 |
+| Refractive index of glass n | `index` | 1 – 3 | 1.5 |
+| Moving source speed (× wave speed) | `mach` | 0 – 2 | 0.6 |
+| Show | `view` | Wave (crests red, troughs blue), Intensity (time-averaged brightness) | Wave (crests red, troughs blue) |
+| Show the screen (intensity at the right) | `screen` | on / off | on |
+
+### Things you can add
+
+- Point source
+- Wall (paint)
+- Glass (paint)
+- Drop a pebble (one ripple)
+
+### Tool meanings
+
+| Tool | In this simulation |
+|---|---|
+| Energy | **Make a splash** (hold Shift or tick Invert: **Calm the water**) |
+| Add | Adds the kind chosen in *Object to add* (list above) |
+| Inspect | Shows and edits the clicked object's properties |
+
+### Statistics
+
+| Statistic | Charted |
+|---|---|
+| Wavelength λ |  |
+| Wave energy in the tank | ✓ |
+| Brightest point on the screen | ✓ |
+| Fringe spacing λL/d (predicted) |  |
+
+### Equations
+
+1. ∂²u/∂t² = (c/n)²·∇²u
+2. u(t+Δt) = 2u(t) − u(t−Δt) + (cΔt/n Δx)²·∇²u, with cΔt/Δx = 0.5
+3. Wavelength λ, frequency f = c/λ; inside glass the wavelength shrinks to λ/n
+4. Snell's law: sin θ₁ = n·sin θ₂; thin lens: 1/f = (n − 1)(1/R₁ + 1/R₂)
+5. Double slit: bright fringes every Δy ≈ λL/d; single slit: first dark band at sin θ = λ/a
+6. Doppler: f′ = f/(1 ∓ v/c) ahead/behind; Mach cone half-angle sin α = c/v
+
+### Simplifications
+
+- Two-dimensional, scalar waves (no polarisation); one grid cell per length unit.
+- Walls reflect perfectly (u = 0); glass is lossless with a sharp, staircase edge.
+- Sources add a sinusoidal displacement to a few cells (soft sources), so they do not scatter waves.
+- Absorbing borders damp outgoing waves; a little reflection remains for very long wavelengths.
+
+### Further reading
+
+- Hecht, Optics (5th ed.)
+- Young (1804), the double-slit experiment
+- Taflove & Hagness, Computational Electrodynamics: The FDTD Method
 
 <a id="weather"></a>
 

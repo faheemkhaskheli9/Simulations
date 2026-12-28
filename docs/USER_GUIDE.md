@@ -193,6 +193,7 @@ sets the rate. Its meaning depends on the world, and the label under the tool sa
 | Thermodynamics | heat | cools |
 | Fluid Dynamics | dye | removes dye |
 | Mechanics Lab | shaking | braking |
+| Waves & Optics | a splash | calms the waves |
 | Weather & Atmosphere | heat to the air | cools the air |
 | Global Climate | heat to latitudes | cools them |
 | Cell Biology | ATP | poison (drains ATP) |
@@ -516,6 +517,32 @@ rope bridge, billiards break, empty lab.
 - Set a ball's **Restitution** to 0 (clay) or 1 (a perfect bounce) and watch total energy.
 - Add *Ball on a spring to nearest* or a *Rope* and build your own contraption.
 
+### Waves & Optics · Classical
+
+![Plane waves passing two slits and interfering, with the fringes on the screen](images/sim-waves.jpg)
+
+A ripple tank for light, sound or water waves. Waves spread from the sources, reflect off
+walls, slow down in glass (by its **refractive index** n) and are absorbed at the dimmed
+border. On the right, the **screen** shows how bright each point at the far side is,
+averaged over time; switch *Show* to *Intensity* to see the brightness everywhere.
+Crests are red, troughs blue.
+
+![A convex lens focusing a plane wave](images/waves-lens.jpg)
+
+**Scenarios:** Young's double slit, single slit, two sources, refraction into a glass
+slab, a convex lens, a parabolic mirror, and the Doppler effect.
+
+**Try this**
+- *Double slit*: change *Slit separation*; the fringes on the screen move closer as the
+  slits move apart (spacing ≈ λL/d). Change *Wavelength* and they move too.
+- *Single slit*: make the slit narrower than the wavelength and the wave spreads out in
+  every direction.
+- *Refraction*: raise *Refractive index* and the waves inside the slab shorten and bend more.
+- *Lens*: set n = 1 and the lens disappears; raise it and the focus moves closer.
+- *Doppler*: push *Moving source speed* past 1 and the waves pile up into a Mach cone,
+  the shape of a sonic boom.
+- Use **Add** to paint walls or glass and place new sources; **Energy** makes a splash.
+
 ### Weather & Atmosphere · Earth
 
 ![A thunderstorm towering to the top of the troposphere](images/sim-weather.jpg)
@@ -644,7 +671,7 @@ The **3D world** puts every simulation into one continuous space that you fly th
 from colliding galaxies down to a single atom. Each simulation is a **site** at the place
 where it happens: the galaxies in deep space, a star nursery in the Orion Arm, the planets
 in the Solar System, the climate on the Earth's globe, a thunderstorm, a savanna and a
-town in a valley, a mechanics lab, a chemistry bench, a wind tunnel, a heat engine and a microscope on a science campus, molecules in a
+town in a valley, a mechanics lab, a chemistry bench, a wind tunnel, a heat engine, a ripple tank and a microscope on a science campus, molecules in a
 sample chamber and, at the bottom, one atom. The tools, panels, lessons, undo, save and
 share links all work as in the classic view.
 

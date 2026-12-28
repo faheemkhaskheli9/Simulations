@@ -43,6 +43,7 @@ export const TIME_MAPS = {
   ecosystem: { kind: 'per-step', amount: (p) => 0.5 * p.speed },
   epidemic: { kind: 'per-step', amount: (p) => 0.1 * p.speed },
   fluids: { kind: 'per-step', amount: (p) => p.stepsPerFrame },
+  waves: { kind: 'per-step', amount: (p) => (0.5 * p.stepsPerFrame) / p.lambda },
 };
 
 /**
