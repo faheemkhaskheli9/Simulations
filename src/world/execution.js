@@ -42,6 +42,7 @@ export const TIME_MAPS = {
   weather: { kind: 'per-step', amount: (p) => p.dt * p.stepsPerFrame },
   atoms: { kind: 'per-step', amount: (p) => p.dt * p.speed },
   ecosystem: { kind: 'per-step', amount: (p) => 0.5 * p.speed },
+  evolution: { kind: 'rate', factor: (p) => p.speed },
   epidemic: { kind: 'per-step', amount: (p) => 0.1 * p.speed },
   fluids: { kind: 'per-step', amount: (p) => p.stepsPerFrame },
   waves: { kind: 'per-step', amount: (p) => (0.5 * p.stepsPerFrame) / p.lambda },

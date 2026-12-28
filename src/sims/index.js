@@ -14,6 +14,7 @@ import { ThermoSim } from './thermo.js';
 import { FluidsSim } from './fluids.js';
 import { WavesSim } from './waves.js';
 import { ElectroSim } from './electro.js';
+import { EvolutionSim } from './evolution.js';
 
 // Register new simulation modules here; the UI groups them by meta.category.
-export const SIMULATIONS = [GravitySim, StarsSim, AtomSim, AtomsSim, ReactionsSim, ThermoSim, FluidsSim, MechanicsSim, WavesSim, ElectroSim, WeatherSim, ClimateSim, CellSim, DnaSim, EcosystemSim, EpidemicSim];
+export const SIMULATIONS = [GravitySim, StarsSim, AtomSim, AtomsSim, ReactionsSim, ThermoSim, FluidsSim, MechanicsSim, WavesSim, ElectroSim, WeatherSim, ClimateSim, CellSim, DnaSim, EvolutionSim, EcosystemSim, EpidemicSim];
