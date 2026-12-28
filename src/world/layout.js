@@ -56,7 +56,7 @@ export const PLACES = [
   {
     id: 'valley', parent: 'earth', label: 'The Valley', unit: { name: 'km', metres: 1e3 }, size: 30,
     lat: 34, lon: -10, radius: 6371, enterAt: 5, exitAt: 12, ancestors: 1, sky: '#86a9d6',
-    description: 'A valley at 34° N: a thunderstorm, a savanna and a small town.',
+    description: 'A valley at 34° N: a thunderstorm, a savanna, a moth wood and a small town.',
     view: { target: [0, 3, 0], offset: [0, 16, 44] },
     decor: [{ kind: 'ground', radius: 300, color: '#5f7d48' }],
     primary: 'weather',
@@ -67,6 +67,8 @@ export const PLACES = [
         center: [-9, 0.02, 4.5], width: 12, view: { offset: [0, 9, 8] } },
       { id: 'epidemic', sim: 'epidemic', scenario: 'town', label: 'Town (epidemic)', type: 'surface', surface: 'ground',
         center: [8, 0.02, 4.5], width: 6, view: { offset: [0, 5, 4.5] } },
+      { id: 'evolution', sim: 'evolution', scenario: 'industrial', label: 'Moth wood (natural selection)', type: 'surface', surface: 'ground',
+        center: [-2, 0.02, 13], width: 9, view: { offset: [0, 6, 6] } },
     ],
   },
   {
@@ -140,6 +142,7 @@ export const TOUR = [
   { site: 'climate', text: 'The Earth: its climate is a balance between sunlight in and heat radiated out. Ice spreads where it is cold enough.' },
   { site: 'weather', text: 'In a valley at 34° N, warm moist air rises and builds a thunderstorm.' },
   { site: 'ecosystem', text: 'Rabbits graze and foxes hunt on the savanna; each animal carries genes that evolve.' },
+  { site: 'evolution', text: 'In the wood, birds eat the moths that stand out against the bark, and the moths evolve camouflage.' },
   { site: 'epidemic', text: 'In the town, an infection spreads from person to person.' },
   { site: 'mechanics', text: 'At the science campus, a mechanics lab: collisions, pendulums and springs.' },
   { site: 'cell', text: 'Under the microscope, a living cell takes up glucose and oxygen and makes ATP. Its membrane is a sphere; molecules drift inside and around it.' },

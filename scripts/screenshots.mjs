@@ -350,6 +350,14 @@ const SHOTS = {
     await page.waitForTimeout(3000);
     await save(page, 'arcade-console');
   },
+  async 'sim-evolution'(page) {
+    await open(page, '#evolution/habitats?speed=5', 14000);
+    await save(page, 'sim-evolution');
+  },
+  async 'evolution-resistance'(page) {
+    await open(page, '#evolution/resistance?speed=4', 14000);
+    await save(page, 'evolution-resistance');
+  },
   async 'sim-ecosystem'(page) {
     await open(page, '#ecosystem/balanced?colorBy=speed', 10000);
     await page.mouse.click(...await canvasPoint(page, 0.5, 0.5));

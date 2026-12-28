@@ -199,6 +199,7 @@ sets the rate. Its meaning depends on the world, and the label under the tool sa
 | Global Climate | heat to latitudes | cools them |
 | Cell Biology | ATP | poison (drains ATP) |
 | Ecosystem & Evolution | food / fertiliser | drought / starvation |
+| Natural Selection | more births | culls |
 | Epidemic Spread | vaccination | infection |
 
 In the screenshot, the salt crystal (sodium and chloride ions) is held inside the brush
@@ -652,6 +653,29 @@ mRNA → protein, the sickle-cell mutation, UV damage that blocks transcription.
 - *UV*: shine UV (Energy) on the gene, then use the repair light (Shift + Energy).
 - Drag across the DNA with Force to pull the strands apart; they zip back up.
 
+### Natural Selection · Life
+
+![Moths on light and dark bark evolving apart](images/sim-evolution.jpg)
+
+Evolution in individuals that are born, mate, mutate and die. Each moth inherits its
+darkness from its parents (plus a small mutation) and one copy of a gene, A or a, from each
+parent. Birds eat moths that stand out against the bark (red crosses). The panel on the right
+shows the spread of darkness against the bark, or, when colouring by genotype, the AA / Aa / aa
+counts against the Hardy–Weinberg prediction (dashed lines).
+
+![Bacteria evolving resistance across bands of antibiotic](images/evolution-resistance.jpg)
+
+**Scenarios:** camouflage, the peppered moth (soot darkens the bark, then clean air lightens it),
+two habitats behind a barrier, genetic drift in a small population, Hardy–Weinberg
+equilibrium, and bacteria evolving antibiotic resistance on a plate with stronger drug towards
+the middle.
+
+**Try this**
+- *Camouflage*: set *Bird predation* to 0 and the moths stop changing; raise it and they adapt faster.
+- *Two habitats*: untick the barrier and the two forms mix back together.
+- *Genetic drift*: press Reset a few times; A is fixed in some runs and lost in others. Raise *K* and drift slows down.
+- *Antibiotic resistance*: set *Antibiotic strength* to 0 and resistance stays low; raise *Cost of resistance* and resistant bacteria lose out where there is no drug.
+
 ### Ecosystem & Evolution · Life
 
 ![Prey coloured by their speed gene](images/sim-ecosystem.jpg)
@@ -697,7 +721,7 @@ quarantine, vaccination and waning immunity can all be tested.
 The **3D world** puts every simulation into one continuous space that you fly through,
 from colliding galaxies down to a single atom. Each simulation is a **site** at the place
 where it happens: the galaxies in deep space, a star nursery in the Orion Arm, the planets
-in the Solar System, the climate on the Earth's globe, a thunderstorm, a savanna and a
+in the Solar System, the climate on the Earth's globe, a thunderstorm, a savanna, a moth wood and a
 town in a valley, a mechanics lab, a chemistry bench, a wind tunnel, a heat engine, a ripple tank, an electromagnetism bench and a microscope on a science campus, molecules in a
 sample chamber and, at the bottom, one atom. The tools, panels, lessons, undo, save and
 share links all work as in the classic view.

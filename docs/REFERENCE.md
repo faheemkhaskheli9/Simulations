@@ -21,6 +21,7 @@ For how to use the app, see the [User Guide](USER_GUIDE.md).
 - [Global Climate](#climate) (Earth)
 - [Cell Biology](#cell) (Life)
 - [DNA & Genes](#dna) (Life)
+- [Natural Selection](#evolution) (Life)
 - [Ecosystem & Evolution](#ecosystem) (Life)
 - [Epidemic Spread](#epidemic) (Life)
 - [Lessons and challenges](#lessons-and-challenges)
@@ -1228,6 +1229,94 @@ The double helix base by base: base pairing and melting, a replication fork with
 - SantaLucia (1998), nearest-neighbour thermodynamics of DNA
 - Okazaki et al. (1968), discontinuous DNA replication
 - Ingram (1957), the sickle-cell haemoglobin mutation; Alberts et al., Molecular Biology of the Cell
+
+<a id="evolution"></a>
+
+## Natural Selection
+
+**Category:** Life · **Link:** `#evolution` · **Time unit:** generations
+
+Evolution you can watch: moths evolve camouflage when birds hunt them (the peppered moth), populations in two habitats drift apart, small populations lose genes by chance, and bacteria evolve antibiotic resistance step by step across a plate of drugs.
+
+**Model.** Individual-based population genetics: births with inheritance and mutation, deaths from crowding, predation or drugs.
+
+### Scenarios
+
+| Scenario | Link |
+|---|---|
+| Camouflage: light moths on dark bark | `#evolution/camouflage` |
+| Peppered moth: soot darkens the trees, then clears | `#evolution/industrial` |
+| Two habitats: one population splits | `#evolution/habitats` |
+| Genetic drift in a small population | `#evolution/drift` |
+| Hardy–Weinberg equilibrium | `#evolution/hardy` |
+| Antibiotic resistance on a drug plate | `#evolution/resistance` |
+
+### Parameters
+
+| Parameter | Link key | Range | Default |
+|---|---|---|---|
+| Speed (generations per second) | `speed` | 0.05 – 5 (log scale) | 0.6 |
+| Bark darkness | `bark` | 0 – 1 | 0.85 |
+| Bird predation | `predation` | 0 – 10 | 1.5 |
+| Mutation size σ | `mutation` | 0 – 0.2 | 0.04 |
+| Carrying capacity K | `K` | 10 – 2000 | 300 |
+| Barrier between the two halves | `barrier` | on / off | off |
+| Mate choice (prefer similar darkness) | `choosy` | 0 – 1 | 0 |
+| Antibiotic strength | `drug` | 0 – 2 | 1 |
+| Cost of resistance | `cost` | 0 – 0.6 | 0.35 |
+| Colour individuals by | `colorBy` | Darkness / resistance, Genotype AA / Aa / aa | Darkness / resistance |
+
+### Things you can add
+
+- Light moth
+- Dark moth
+- Group of 20 moths
+- Resistant bacterium
+
+### Tool meanings
+
+| Tool | In this simulation |
+|---|---|
+| Energy | **Feed (more births)** (hold Shift or tick Invert: **Cull**) |
+| Add | Adds the kind chosen in *Object to add* (list above) |
+| Inspect | Shows and edits the clicked object's properties |
+
+### Statistics
+
+| Statistic | Charted |
+|---|---|
+| Moths | ✓ |
+| Mean darkness | ✓ |
+| Spread (standard deviation) |  |
+| Bark darkness |  |
+| Mean darkness, left half |  |
+| Mean darkness, right half |  |
+| Eaten by birds |  |
+| Frequency of allele A (p) |  |
+| Heterozygotes Aa (fraction) |  |
+| AA / Aa / aa (Hardy–Weinberg) |  |
+| Births / deaths so far |  |
+
+### Equations
+
+1. Birth rate 1.25 per generation; death rate 0.1 + 1.15·N/K (crowding) + predation·(darkness − bark)²
+2. Child darkness = mean of the parents + Gaussian mutation (σ); one allele of the A/a gene from each parent
+3. Hardy–Weinberg: with random mating and no selection, AA : Aa : aa = p² : 2pq : q²
+4. Genetic drift: the allele frequency p wanders by about √(p(1−p)/2N) per generation and eventually fixes
+5. Bacteria: birth b·(1 − cost·r)·(1 − local crowding); death when the drug exceeds the resistance r
+
+### Simplifications
+
+- Time is measured in generations (an individual lives about one generation).
+- Moths are diploid and mate with a nearby partner; bacteria divide without sex.
+- Birds find a moth with a probability that grows with the square of its contrast against the bark beneath it.
+- Darkness is controlled by many genes of small effect (a continuous trait); the A/a gene has no effect on fitness.
+
+### Further reading
+
+- Kettlewell (1955) and Cook et al. (2012), selection on the peppered moth
+- Baym et al. (2016), the MEGA-plate: spatiotemporal microbial evolution
+- Hartl & Clark, Principles of Population Genetics
 
 <a id="ecosystem"></a>
 
