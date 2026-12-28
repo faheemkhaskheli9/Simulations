@@ -46,7 +46,7 @@ Earth & Moon and binary-star experiments from Gravity & Orbits.
 | Organism | **Human Body** | Heart and circulation, neurons and action potentials, immune response | P2 | |
 | Organism | **Plant Growth** | Photosynthesis, phototropism, L-system morphology | P3 | |
 | Classical | **Mechanics Lab** | Springs, pendulums, rods, ropes, collisions | P1 | ✅ Done (rigid polygons still to come) |
-| Classical | **Waves & Optics** | Interference, diffraction, refraction, lenses | P2 | |
+| Classical | **Waves & Optics** | Interference, diffraction, refraction, lenses | P2 | ✅ Done (polarisation and colour dispersion still to come) |
 | Classical | **Electromagnetism** | Fields of charges and currents, circuits, induction | P2 | |
 | Classical | **Fluid Dynamics** | Flow around obstacles, turbulence, buoyancy | P2 | ✅ Done (lattice Boltzmann; buoyancy still to come) |
 | Planetary | **Global Climate** | Energy balance, greenhouse gases, ice-albedo feedback, seasons | P1 | ✅ Done |
@@ -98,6 +98,7 @@ Built as **Simulations World**, one 3D world containing every simulation: see th
 | Chemical Reactions | 2D hard discs; only two-in, two-out reactions; barriers scaled down to a few kJ/mol | Association reactions with a third body, acids and bases |
 | Thermodynamics | 2D hard-disc argon; finite-time engine cycle only (no quasi-static Carnot cycle) | Programmable cycles (Carnot, Otto, Stirling), real-gas attraction |
 | Fluid Dynamics | BGK collision limits the Reynolds number to a few hundred; 2D only; staircase obstacles | MRT/entropic collision, buoyancy and heat, curved boundaries |
+| Waves & Optics | Scalar 2D waves (no polarisation); one frequency at a time, so no colour dispersion; staircase glass edges | Polarisation, white light and prisms, curved boundaries |
 | DNA & Genes | Same ΔH for every pair (no nearest-neighbour table); one fork; enzymes slowed; no introns, splicing or folding | Nearest-neighbour energies, bidirectional origin, eukaryotic gene |
 | Mechanics | Circles only; no friction model beyond rolling damping | Rigid polygons, Coulomb friction |
 | Platform | No analytics | Privacy-friendly, opt-in usage metrics |
@@ -308,11 +309,11 @@ not tamper-proof exam security.
 
 Choose one module at a time from the existing M3 catalogue.
 
-1. **Waves & Optics:** interference, refraction, lenses, and diffraction with analytic
-   reference cases and lessons.
+1. ✅ **Waves & Optics:** interference, refraction, lenses, and diffraction with analytic
+   reference cases (done; lessons still to come).
 2. **Circuits / Electromagnetism:** start with DC circuits and Kirchhoff constraints;
    extend to RC dynamics and fields after validating the solver.
-3. **Reaction kinetics and equilibrium:** concentration-based models first, with mass balance,
+3. ✅ **Reaction kinetics and equilibrium** (done as particle-based *Chemical Reactions*): concentration-based models first, with mass balance,
    temperature dependence, and transparent assumptions.
 4. **Later:** bacterial colonies, neurons, fluid/terrain systems, and other catalogue entries
    according to learner demand and scientific review capacity.

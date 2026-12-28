@@ -315,6 +315,14 @@ const SHOTS = {
     await open(page, '#fluids/airfoil', 9000);
     await save(page, 'fluids-airfoil');
   },
+  async 'sim-waves'(page) {
+    await open(page, '#waves/doubleSlit', 9000);
+    await save(page, 'sim-waves');
+  },
+  async 'waves-lens'(page) {
+    await open(page, '#waves/lens', 7000);
+    await save(page, 'waves-lens');
+  },
   async 'arcade-hall'(page) {
     await page.goto(BASE + '#arcade');
     await page.waitForFunction(() => window.app?.arcadeStage?.visible);
