@@ -323,6 +323,14 @@ const SHOTS = {
     await open(page, '#waves/lens', 7000);
     await save(page, 'waves-lens');
   },
+  async 'sim-electro'(page) {
+    await open(page, '#electro/dipole', 2500);
+    await save(page, 'sim-electro');
+  },
+  async 'electro-spectrometer'(page) {
+    await open(page, '#electro/spectrometer', 12000);
+    await save(page, 'electro-spectrometer');
+  },
   async 'arcade-hall'(page) {
     await page.goto(BASE + '#arcade');
     await page.waitForFunction(() => window.app?.arcadeStage?.visible);

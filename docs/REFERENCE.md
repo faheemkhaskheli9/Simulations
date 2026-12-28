@@ -16,6 +16,7 @@ For how to use the app, see the [User Guide](USER_GUIDE.md).
 - [Fluid Dynamics](#fluids) (Matter)
 - [Mechanics Lab](#mechanics) (Classical)
 - [Waves & Optics](#waves) (Classical)
+- [Electricity & Magnetism](#electro) (Classical)
 - [Weather & Atmosphere](#weather) (Earth)
 - [Global Climate](#climate) (Earth)
 - [Cell Biology](#cell) (Life)
@@ -787,6 +788,90 @@ A ripple tank for light and sound: interference from two slits, diffraction, ref
 - Hecht, Optics (5th ed.)
 - Young (1804), the double-slit experiment
 - Taflove & Hagness, Computational Electrodynamics: The FDTD Method
+
+<a id="electro"></a>
+
+## Electricity & Magnetism
+
+**Category:** Classical · **Link:** `#electro` · **Time unit:** s
+
+Charges, fields and forces: field lines and equipotentials of a dipole, a capacitor bending an electron beam, charges circling in a magnetic field, a mass spectrometer sorting ions, and currents in wires attracting and repelling. Change charges, field strengths and masses.
+
+**Model.** Coulomb fields of point charges and the Lorentz force on moving charges; magnetic fields and forces of straight currents.
+
+### Scenarios
+
+| Scenario | Link |
+|---|---|
+| Dipole: field lines and equipotentials | `#electro/dipole` |
+| Two like charges repel | `#electro/like` |
+| Capacitor deflects an electron beam | `#electro/capacitor` |
+| Charges circling in a magnetic field | `#electro/cyclotron` |
+| Mass spectrometer sorts ions by mass | `#electro/spectrometer` |
+| Currents in wires attract and repel | `#electro/wires` |
+| Coulomb's law: a crowd of free charges | `#electro/coulomb` |
+
+### Parameters
+
+| Parameter | Link key | Range | Default |
+|---|---|---|---|
+| Time speed | `speed` | 0.05 – 5 (log scale) | 1 |
+| Magnetic field B out of the page (− = into) | `B` | -3 – 3 | 0 |
+| Uniform electric field Eₓ | `Ex` | -5 – 5 | 0 |
+| Uniform electric field E_y (down +) | `Ey` | -5 – 5 | 0 |
+| Coulomb constant k | `k` | 0 – 5 | 1 |
+| Free charges push and pull each other | `mutual` | on / off | on |
+| Friction (1/s) | `friction` | 0 – 3 | 0 |
+| Beam speed | `beamSpeed` | 1 – 40 | 14 |
+| Show | `show` | Field lines + potential, Electric field lines, Potential (equipotential contours), Field arrows (E and wire B), Charges only | Field lines + potential |
+| Trails | `trails` | on / off | on |
+
+### Things you can add
+
+- Fixed + charge
+- Fixed − charge
+- Free + charge (proton-like)
+- Free − charge (electron-like)
+- Wire, current out of the page ⊙
+- Wire, current into the page ⊗
+
+### Tool meanings
+
+| Tool | In this simulation |
+|---|---|
+| Energy | **Speed up charges** (hold Shift or tick Invert: **Slow down**) |
+| Add | Adds the kind chosen in *Object to add* (list above) |
+| Inspect | Shows and edits the clicked object's properties |
+
+### Statistics
+
+| Statistic | Charted |
+|---|---|
+| Charges (fixed / free) |  |
+| Total charge |  |
+| Kinetic energy | ✓ |
+| Total energy (KE + PE) | ✓ |
+
+### Equations
+
+1. Coulomb: E = k·q·r̂/r² (softened over 0.8 units); V = k·q/r; F = q·E
+2. Lorentz force: F = q·(E + v × B), integrated with the Boris method
+3. Circle in a uniform field: r = m·v/(|q|·B), period T = 2π·m/(|q|·B)
+4. Straight wire: B = μ₀I/(2πr) around it; parallel currents attract with F/L = μ₀I₁I₂/(2πd)
+5. Energy: ½Σmv² + Σ k·qᵢqⱼ/rᵢⱼ − Σ q·E_ext·r is conserved without friction (B does no work)
+
+### Simplifications
+
+- Units are scaled (k = 1); charges and distances are in simulation units, not coulombs and metres.
+- Charges move in the plane; the magnetic field of the B slider points straight out of (or into) the page.
+- Wires run perpendicular to the page, so their magnetic field lies in the plane; it acts on other wires, not on the moving charges.
+- No radiation, no relativistic effects, no induction: fields are set up instantly (electrostatics and magnetostatics).
+
+### Further reading
+
+- Purcell & Morin, Electricity and Magnetism (3rd ed.)
+- Griffiths, Introduction to Electrodynamics
+- Boris (1970), relativistic plasma simulation — the particle pusher
 
 <a id="weather"></a>
 
