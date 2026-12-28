@@ -72,7 +72,7 @@ export const PLACES = [
   {
     id: 'campus', parent: 'valley', label: 'Science Campus', unit: { name: 'm', metres: 1 }, size: 40,
     position: [11.6, 0.03, 5.9], enterAt: 4, exitAt: 12, ancestors: 0, sky: '#151b2c',
-    description: 'A physics hall with a mechanics lab, a chemistry bench, a wind tunnel, a heat engine, a ripple tank and a microscope bench.',
+    description: 'A physics hall with a mechanics lab, a chemistry bench, a wind tunnel, a heat engine, a ripple tank, an electromagnetism bench and a microscope bench.',
     view: { target: [0, 5, 0], offset: [0, 7, 30] },
     decor: [
       { kind: 'box', center: [0, -0.1, 0], size: [60, 0.2, 40], color: '#2a3247' },
@@ -91,6 +91,8 @@ export const PLACES = [
         center: [18, 5, -6], width: 9, view: { offset: [0, 0, 14] } },
       { id: 'waves', sim: 'waves', scenario: 'doubleSlit', label: 'Ripple tank', type: 'surface', surface: 'plane',
         center: [18, 13.5, -6], width: 11, view: { offset: [0, 0, 12] } },
+      { id: 'electro', sim: 'electro', scenario: 'spectrometer', label: 'Electromagnetism bench', type: 'surface', surface: 'plane',
+        center: [-17, 15.5, -6], width: 10, view: { offset: [0, 0, 12] } },
     ],
   },
   {

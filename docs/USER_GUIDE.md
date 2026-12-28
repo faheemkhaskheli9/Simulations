@@ -194,6 +194,7 @@ sets the rate. Its meaning depends on the world, and the label under the tool sa
 | Fluid Dynamics | dye | removes dye |
 | Mechanics Lab | shaking | braking |
 | Waves & Optics | a splash | calms the waves |
+| Electricity & Magnetism | speeds up free charges | slows them down |
 | Weather & Atmosphere | heat to the air | cools the air |
 | Global Climate | heat to latitudes | cools them |
 | Cell Biology | ATP | poison (drains ATP) |
@@ -543,6 +544,32 @@ slab, a convex lens, a parabolic mirror, and the Doppler effect.
   the shape of a sonic boom.
 - Use **Add** to paint walls or glass and place new sources; **Energy** makes a splash.
 
+### Electricity & Magnetism · Classical
+
+![Field lines and equipotentials of a dipole](images/sim-electro.jpg)
+
+Charges, fields and forces in a plane. Fixed and free point charges make electric fields,
+drawn as **field lines** (from + to −), coloured **equipotentials** (red = high, blue =
+low, with contour lines) or arrows. Free charges move under the Lorentz force
+q(**E** + **v** × **B**); the *Magnetic field* slider points B out of (or into) the page,
+shown as dots (or crosses). Wires carry current through the page (⊙ out, ⊗ in) and their
+magnetic fields push and pull on each other.
+
+![Ions of three masses curving in a magnetic field onto a detector](images/electro-spectrometer.jpg)
+
+**Scenarios:** dipole, two like charges, capacitor and electron beam, charges circling in a
+magnetic field, mass spectrometer, wires, and a crowd of free charges.
+
+**Try this**
+- *Dipole*: drag a charge with Move and watch the field lines follow; Inspect it and change
+  its charge to make both positive.
+- *Capacitor*: raise *Beam speed* and the electrons are bent less.
+- *Charges circling*: double *B* and every circle halves (r = mv/qB); the negative charge
+  circles the other way.
+- *Mass spectrometer*: heavier ions land farther along the detector; the statistics compare
+  each landing spot with the prediction.
+- *Wires*: Inspect a wire and reverse its current to turn attraction into repulsion.
+
 ### Weather & Atmosphere · Earth
 
 ![A thunderstorm towering to the top of the troposphere](images/sim-weather.jpg)
@@ -671,7 +698,7 @@ The **3D world** puts every simulation into one continuous space that you fly th
 from colliding galaxies down to a single atom. Each simulation is a **site** at the place
 where it happens: the galaxies in deep space, a star nursery in the Orion Arm, the planets
 in the Solar System, the climate on the Earth's globe, a thunderstorm, a savanna and a
-town in a valley, a mechanics lab, a chemistry bench, a wind tunnel, a heat engine, a ripple tank and a microscope on a science campus, molecules in a
+town in a valley, a mechanics lab, a chemistry bench, a wind tunnel, a heat engine, a ripple tank, an electromagnetism bench and a microscope on a science campus, molecules in a
 sample chamber and, at the bottom, one atom. The tools, panels, lessons, undo, save and
 share links all work as in the classic view.
 
