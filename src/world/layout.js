@@ -100,7 +100,7 @@ export const PLACES = [
   {
     id: 'microscope', parent: 'campus', label: 'Microscope', unit: { name: 'µm', metres: 1e-6 }, size: 40,
     position: [12, 1.06, 0], enterAt: 3, exitAt: 12, ancestors: 0, sky: '#05070c',
-    description: 'A living cell under the microscope.',
+    description: 'A living cell under the microscope, its DNA, and a nerve cell firing.',
     view: { target: [0, 0, 0], offset: [0, 8, 70] },
     primary: 'cell',
     sites: [
@@ -108,6 +108,8 @@ export const PLACES = [
         center: [0, 0, 0], width: 60, view: { offset: [14, 10, 58] } },
       { id: 'dna', sim: 'dna', scenario: 'expression', label: 'DNA (from the nucleus)', type: 'surface', surface: 'plane',
         center: [0, 22, -14], width: 40, view: { offset: [0, 0, 34] } },
+      { id: 'neuron', sim: 'neuron', scenario: 'axon', label: 'Neuron lab', type: 'surface', surface: 'plane',
+        center: [0, -22, -14], width: 40, view: { offset: [0, 0, 34] } },
     ],
   },
   {
@@ -146,6 +148,7 @@ export const TOUR = [
   { site: 'epidemic', text: 'In the town, an infection spreads from person to person.' },
   { site: 'mechanics', text: 'At the science campus, a mechanics lab: collisions, pendulums and springs.' },
   { site: 'cell', text: 'Under the microscope, a living cell takes up glucose and oxygen and makes ATP. Its membrane is a sphere; molecules drift inside and around it.' },
+  { site: 'neuron', text: 'Below it, a nerve cell fires: sodium rushes in, potassium flows out, and the spike races down the axon.' },
   { site: 'atoms', text: 'Zoom into the sample: in a box of hydrogen and oxygen, atoms jostle and bond into water, in three dimensions. Turn the camera to see the depth.' },
   { site: 'shells', text: 'And one atom: a nucleus of protons and neutrons, with electrons circling in spherical shells. That is 36 orders of magnitude from the colliding galaxies.' },
 ];

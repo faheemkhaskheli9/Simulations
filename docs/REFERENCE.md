@@ -22,6 +22,7 @@ For how to use the app, see the [User Guide](USER_GUIDE.md).
 - [Cell Biology](#cell) (Life)
 - [DNA & Genes](#dna) (Life)
 - [Natural Selection](#evolution) (Life)
+- [Neurons & Action Potentials](#neuron) (Life)
 - [Ecosystem & Evolution](#ecosystem) (Life)
 - [Epidemic Spread](#epidemic) (Life)
 - [Lessons and challenges](#lessons-and-challenges)
@@ -1317,6 +1318,97 @@ Evolution you can watch: moths evolve camouflage when birds hunt them (the peppe
 - Kettlewell (1955) and Cook et al. (2012), selection on the peppered moth
 - Baym et al. (2016), the MEGA-plate: spatiotemporal microbial evolution
 - Hartl & Clark, Principles of Population Genetics
+
+<a id="neuron"></a>
+
+## Neurons & Action Potentials
+
+**Category:** Life · **Link:** `#neuron` · **Time unit:** ms
+
+How nerve cells signal: sodium and potassium channels open and close to fire an all-or-nothing spike, the spike travels down the axon (much faster with myelin), rests through a refractory period, and crosses synapses where inputs add up or cancel.
+
+**Model.** Hodgkin–Huxley membrane equations in a chain of compartments (cable equation), with synapses as conductances that open after a delay.
+
+### Scenarios
+
+| Scenario | Link |
+|---|---|
+| One action potential: channels and gates | `#neuron/spike` |
+| Steady current: a train of spikes | `#neuron/train` |
+| A spike travelling along an axon | `#neuron/axon` |
+| Myelin: saltatory conduction vs. a bare axon | `#neuron/myelin` |
+| Refractory period: paired pulses | `#neuron/refractory` |
+| Synapses: two inputs add up | `#neuron/summation` |
+| A ring of neurons that keeps firing | `#neuron/ring` |
+
+### Parameters
+
+| Parameter | Link key | Range | Default |
+|---|---|---|---|
+| Speed (ms of neuron time per second) | `speed` | 0.5 – 100 (log scale) | 10 |
+| Stimulus current (µA/cm²) | `amp` | 0 – 50 | 10 |
+| Pulse width (ms) | `width` | 0.1 – 10 | 1 |
+| Time between pulses (ms) | `interval` | 1 – 100 | 40 |
+| Sodium conductance g_Na (mS/cm²) | `gNa` | 0 – 240 | 120 |
+| Potassium conductance g_K (mS/cm²) | `gK` | 0 – 72 | 36 |
+| Leak conductance g_L (mS/cm²) | `gL` | 0 – 2 | 0.3 |
+| Temperature (°C) | `temp` | 0 – 40 | 6.3 |
+| Axon diameter (× squid axon) | `diam` | 0.2 – 4 | 1 |
+| Synapse strength (×) | `synW` | 0 – 3 | 1 |
+
+### Things you can add
+
+- Neuron
+- Myelinated neuron
+- Stimulating electrode
+
+### Tool meanings
+
+| Tool | In this simulation |
+|---|---|
+| Energy | **Depolarise (excite)** (hold Shift or tick Invert: **Hyperpolarise (inhibit)**) |
+| Add | Adds the kind chosen in *Object to add* (list above) |
+| Inspect | Shows and edits the clicked object's properties |
+
+### Statistics
+
+| Statistic | Charted |
+|---|---|
+| Voltage: Soma (mV) | ✓ |
+| Voltage: Axon end (mV) |  |
+| Na activation gate m | ✓ |
+| Na inactivation gate h | ✓ |
+| K activation gate n | ✓ |
+| Sodium current (µA/cm², inward < 0) |  |
+| Potassium current (µA/cm²) |  |
+| Stimulus current now (µA/cm²) |  |
+| Firing rate, Soma (Hz) |  |
+| Spikes so far (first probe cell) |  |
+| Conduction speed, axon (m/s) |  |
+| Conduction speed, second axon (m/s) |  |
+| Neurons / synapses |  |
+
+### Equations
+
+1. C·dV/dt = −g_Na·m³h·(V − E_Na) − g_K·n⁴·(V − E_K) − g_L·(V − E_L) + I_axial + I_stim + I_syn
+2. dx/dt = φ·(α_x(V)·(1 − x) − β_x(V)·x) for the gates x = m, h, n; φ = 3^((T − 6.3 °C)/10)
+3. I_axial = g_a·(V_{i−1} − 2V_i + V_{i+1}), g_a ∝ axon diameter (cable equation)
+4. Conduction speed ∝ √diameter without myelin; myelin lowers the capacitance between nodes of Ranvier
+5. I_syn = g_syn(t)·(E_syn − V), g_syn jumps by w after each presynaptic spike and decays with τ = 2 ms (excitatory) or 6 ms (inhibitory)
+
+### Simplifications
+
+- Units follow the squid giant axon: mV, ms, µA/cm² and mS/cm²; each compartment is 0.5 mm long.
+- The soma is an isopotential patch with 15 times the area of an axon compartment, joined to the axon through a narrow hillock.
+- Myelin is modelled as internodes with 2 % of the normal capacitance and leak and no voltage-gated channels.
+- Voltage is solved implicitly (backward Euler along the cable); the gates use the exact exponential update.
+- Synapses are lumped at the soma of the target cell; transmitter release is not modelled.
+
+### Further reading
+
+- Hodgkin & Huxley (1952), J. Physiol. 117, 500–544
+- Dayan & Abbott, Theoretical Neuroscience, ch. 5–6
+- Kandel et al., Principles of Neural Science, ch. 7–9
 
 <a id="ecosystem"></a>
 

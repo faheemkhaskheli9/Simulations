@@ -10,7 +10,7 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const PORT = 8000 + Math.floor(Math.random() * 900);
 const BASE = `http://localhost:${PORT}/`;
-const SITES = ['galaxies', 'nursery', 'planets', 'climate', 'moon', 'weather', 'ecosystem', 'evolution', 'epidemic', 'mechanics', 'reactions', 'fluids', 'thermo', 'waves', 'electro', 'cell', 'atoms', 'shells'];
+const SITES = ['galaxies', 'nursery', 'planets', 'climate', 'moon', 'weather', 'ecosystem', 'evolution', 'epidemic', 'mechanics', 'reactions', 'fluids', 'thermo', 'waves', 'electro', 'cell', 'neuron', 'atoms', 'shells'];
 
 let server, browser;
 
