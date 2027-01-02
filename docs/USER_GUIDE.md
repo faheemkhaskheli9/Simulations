@@ -200,6 +200,7 @@ sets the rate. Its meaning depends on the world, and the label under the tool sa
 | Cell Biology | ATP | poison (drains ATP) |
 | Ecosystem & Evolution | food / fertiliser | drought / starvation |
 | Natural Selection | more births | culls |
+| Neurons & Action Potentials | depolarises (can fire a spike) | hyperpolarises |
 | Epidemic Spread | vaccination | infection |
 
 In the screenshot, the salt crystal (sodium and chloride ions) is held inside the brush
@@ -676,6 +677,38 @@ the middle.
 - *Genetic drift*: press Reset a few times; A is fixed in some runs and lost in others. Raise *K* and drift slows down.
 - *Antibiotic resistance*: set *Antibiotic strength* to 0 and resistance stays low; raise *Cost of resistance* and resistant bacteria lose out where there is no drug.
 
+### Neurons & Action Potentials · Life
+
+![A spike on a myelinated axon racing ahead of one on a bare axon](images/sim-neuron.jpg)
+
+Nerve cells modelled the way Hodgkin and Huxley did for the squid giant axon. Each cell is a
+soma and an axon cut into 0.5 mm compartments; sodium (m, h) and potassium (n) gates open and
+close with the voltage, and current flows along the axon to the next compartment. Colour shows
+the voltage: blue below rest, grey at rest (−65 mV), yellow and white during a spike. Electrodes
+(pins) inject current; they light up while they are on. Dashed lines are synapses: a spike that
+reaches the axon's end travels along them (white dots) and opens channels in the target cell,
+green for excitatory and red for inhibitory. The oscilloscope along the bottom shows the voltage
+at the ringed probes over the last 50 ms.
+
+![Two inputs that fire a target cell only when they arrive together](images/neuron-summation.jpg)
+
+**Scenarios:** one action potential and its gates, a steady current making a train of spikes,
+a spike travelling along an axon, myelinated vs. bare axons, paired pulses and the refractory
+period, two synaptic inputs adding up, and a ring of six cells that keeps firing on its own.
+
+**Try this**
+- *One action potential*: lower *Stimulus current* until the spike disappears: that is the
+  threshold. Above it, the spike is the same height however strong the pulse.
+- *Steady current*: raise the current and the firing rate goes up.
+- *Axon*: raise *Axon diameter* and the spike travels faster (about as √diameter).
+- *Myelin*: compare the two conduction speeds; select the bare axon and tick *Myelinated*.
+- *Refractory period*: raise *Time between pulses* until the second pulse fires too.
+- *Synapses*: the target fires only when A and B arrive together; set *Synapse strength* to 2
+  and one input is enough. Select an electrode to change its stimulus.
+- Set *g_Na* to 0 (like the puffer-fish toxin TTX) and no spike can fire; raise the
+  *Temperature* and spikes get shorter, until the axon stops firing.
+- Use Energy to depolarise part of an axon directly and start a spike there; it runs both ways.
+
 ### Ecosystem & Evolution · Life
 
 ![Prey coloured by their speed gene](images/sim-ecosystem.jpg)
@@ -722,7 +755,7 @@ The **3D world** puts every simulation into one continuous space that you fly th
 from colliding galaxies down to a single atom. Each simulation is a **site** at the place
 where it happens: the galaxies in deep space, a star nursery in the Orion Arm, the planets
 in the Solar System, the climate on the Earth's globe, a thunderstorm, a savanna, a moth wood and a
-town in a valley, a mechanics lab, a chemistry bench, a wind tunnel, a heat engine, a ripple tank, an electromagnetism bench and a microscope on a science campus, molecules in a
+town in a valley, a mechanics lab, a chemistry bench, a wind tunnel, a heat engine, a ripple tank, an electromagnetism bench and a microscope (a cell, its DNA and a firing neuron) on a science campus, molecules in a
 sample chamber and, at the bottom, one atom. The tools, panels, lessons, undo, save and
 share links all work as in the classic view.
 

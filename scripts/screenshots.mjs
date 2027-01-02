@@ -358,6 +358,14 @@ const SHOTS = {
     await open(page, '#evolution/resistance?speed=4', 14000);
     await save(page, 'evolution-resistance');
   },
+  async 'sim-neuron'(page) {
+    await open(page, '#neuron/myelin?speed=4', 9000);
+    await save(page, 'sim-neuron');
+  },
+  async 'neuron-summation'(page) {
+    await open(page, '#neuron/summation?speed=8', 12300);
+    await save(page, 'neuron-summation');
+  },
   async 'sim-ecosystem'(page) {
     await open(page, '#ecosystem/balanced?colorBy=speed', 10000);
     await page.mouse.click(...await canvasPoint(page, 0.5, 0.5));

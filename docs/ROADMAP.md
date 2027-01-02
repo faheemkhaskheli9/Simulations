@@ -44,7 +44,7 @@ Earth & Moon and binary-star experiments from Gravity & Orbits.
 | Molecular | **DNA & Genes** | Base pairing and melting, replication fork, transcription and translation, mutations, UV damage and repair | P2 | ✅ Done |
 | Cellular | **Bacterial Colonies** | Growth on nutrients, antibiotic resistance, quorum sensing | P2 | Antibiotic resistance done in *Natural Selection* |
 | Population | **Natural Selection** | Camouflage and the peppered moth, divergence between habitats, genetic drift, Hardy–Weinberg, antibiotic resistance | P2 | ✅ Done |
-| Organism | **Human Body** | Heart and circulation, neurons and action potentials, immune response | P2 | |
+| Organism | **Human Body** | Heart and circulation, neurons and action potentials, immune response | P2 | Neurons done as *Neurons & Action Potentials* |
 | Organism | **Plant Growth** | Photosynthesis, phototropism, L-system morphology | P3 | |
 | Classical | **Mechanics Lab** | Springs, pendulums, rods, ropes, collisions | P1 | ✅ Done (rigid polygons still to come) |
 | Classical | **Waves & Optics** | Interference, diffraction, refraction, lenses | P2 | ✅ Done (polarisation and colour dispersion still to come) |
@@ -101,6 +101,7 @@ Built as **Simulations World**, one 3D world containing every simulation: see th
 | Fluid Dynamics | BGK collision limits the Reynolds number to a few hundred; 2D only; staircase obstacles | MRT/entropic collision, buoyancy and heat, curved boundaries |
 | Waves & Optics | Scalar 2D waves (no polarisation); one frequency at a time, so no colour dispersion; staircase glass edges | Polarisation, white light and prisms, curved boundaries |
 | Electricity & Magnetism | Scaled units; static fields only (no induction or radiation); wires' fields do not act on moving charges | DC circuits (Kirchhoff), induction, conductors |
+| Neurons | Squid-axon Hodgkin–Huxley channels only; straight unbranched axons; synapses lumped at the soma, no transmitter release or plasticity | Dendrites and branching, other channel types (Ca²⁺, A-type K⁺), synaptic plasticity, larger networks |
 | Natural Selection | One continuous trait plus one neutral gene; time in approximate generations; birds are a death rate, not agents | Several traits and linkage, speciation by mate choice, quorum sensing |
 | DNA & Genes | Same ΔH for every pair (no nearest-neighbour table); one fork; enzymes slowed; no introns, splicing or folding | Nearest-neighbour energies, bidirectional origin, eukaryotic gene |
 | Mechanics | Circles only; no friction model beyond rolling damping | Rigid polygons, Coulomb friction |
@@ -319,7 +320,8 @@ Choose one module at a time from the existing M3 catalogue.
 3. ✅ **Reaction kinetics and equilibrium** (done as particle-based *Chemical Reactions*): concentration-based models first, with mass balance,
    temperature dependence, and transparent assumptions.
 4. ✅ **Natural Selection** (moths, drift, Hardy–Weinberg, antibiotic resistance).
-5. **Later:** neurons, fluid/terrain systems, and other catalogue entries
+5. ✅ **Neurons & Action Potentials** (Hodgkin–Huxley, cable conduction, myelin, refractory period, synapses).
+6. **Later:** fluid/terrain systems, and other catalogue entries
    according to learner demand and scientific review capacity.
 
 Each new module must provide the common interaction contract, deterministic scenarios,
